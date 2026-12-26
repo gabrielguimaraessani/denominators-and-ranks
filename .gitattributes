@@ -1,0 +1,2 @@
+# Preserve every byte checked by the manifest, including CSV line endings.
+* -text

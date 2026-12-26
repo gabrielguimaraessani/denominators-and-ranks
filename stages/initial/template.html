@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rational point explorer • Initial search</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f48;--green:#00776e;--muted:#49627a;--line:#d1dfe5;margin:0;background:#f6f9fa;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:0 auto;padding:30px 24px}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,39px);line-height:1.18;letter-spacing:-1px;margin:7px 0}h2{font-size:19px;line-height:1.35}header{margin-bottom:20px}
+.k{letter-spacing:1.6px;font-size:12px;font-weight:800;color:var(--green)}.sub,small{color:var(--muted);font-size:14px}.card{border:1px solid var(--line);border-radius:12px;background:white;padding:20px}
+#meters{display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:16px;margin-bottom:16px;align-items:center}
+.big{font-weight:730;font-size:30px;line-height:1.2;color:var(--green)}.metric{padding-left:17px;border-left:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--green);margin:10px 0 0}.cols{display:grid;grid-template-columns:1.13fr 1fr;gap:16px}#grid{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:16px 2px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}#grid button{display:block;padding:0;aspect-ratio:1;border:0;border-radius:2px}
+.r1{background:#d6e2ea}.r2{background:#00877a}.r3{background:#bc4627}#grid button:hover,#grid button[aria-pressed=true]{outline:2px solid #142f48;outline-offset:1px;z-index:2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;align-items:center;margin-top:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.buttons button,input[type=number]{border:1px solid var(--line);border-radius:6px;background:#f5f9fa;padding:5px 10px;font-size:14px}.buttons button:hover{background:#ddf5ef}
+label{font-weight:650}#detail{border-top:1px solid var(--line);padding-top:16px}#rank{color:var(--green);font-size:23px;font-weight:700;margin:3px 0}
+.pt{background:#f3f7fa;border-left:3px solid var(--green);padding:9px 13px;margin:12px 0;overflow-wrap:anywhere;font-size:14px}.pt b{font-size:17px}
+#note{font-size:14px;color:var(--muted)}details{margin:17px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:9px}
+@media(max-width:790px){main{padding:18px 12px}.cols{grid-template-columns:1fr}.card{padding:15px}#meters{grid-template-columns:1fr 1fr;gap:12px}.metric{padding-left:8px}.big{font-size:25px}.side{order:-1}#grid{grid-template-columns:repeat(20,1fr)}.sub,small{font-size:13px}}
+.history{font-size:14px;background:#e5f2ef;padding:10px 14px;border-left:3px solid var(--green);margin-top:13px}
+.history a{color:#005f58;font-weight:650;text-underline-offset:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+<main>
+<header>
+<p class=k>INITIAL SEARCH &nbsp; / &nbsp; RATIONAL POINT EXPLORER</p>
+<h1>Where does a second independent point appear?</h1>
+<p class=sub>500 curves with c = 20t² − 1 &nbsp;·&nbsp; z² = (x² − c)((x + 1)² − c) &nbsp;·&nbsp; x &gt; √c</p>
+<p class=history>This panel shows the <strong>initial search</strong>, which determined 47 ranks among the 164 curves with prime c. Later work determined 123. <a href="../../data/results.csv">See the latest results (CSV)</a>.</p>
+</header>
+<section class=card id=meters>
+<div><label for=bound>Search bound B = <output id=val>40</output></label><input type=range id=bound min=1 max=40 value=40><small>U = m/b², with b ≤ B</small></div>
+<div class=metric><p class=big id=n2></p><small>curves with proven rank ≥ 2</small></div>
+<div class=metric><p class=big id=n3></p><small>curves with proven rank ≥ 3</small></div>
+<div class=metric><p class=big id=exact></p><small>exact ranks among the 164 cases with prime c</small></div>
+</section>
+<div class=cols>
+<section class=card>
+<h2>Lower bound on each rank</h2>
+<p class=sub>Select a cell. Values of t run from 1 to 500, left to right across each row.</p>
+<div class=legend><span><i class=r1></i>1</span><span><i class=r2></i>2</span><span><i class=r3></i>3</span><span>Dark outline · selected curve</span></div>
+<div id=grid></div>
+<p class=sub>A pale cell means the search has established only one independent point. Others may exist.</p>
+</section>
+<section class="card side">
+<label for=t>Parameter t &nbsp;</label><input id=t type=number min=1 max=500 step=1 value=3>
+<div class=buttons id=examples></div>
+<div id=detail aria-live=polite><h2 id=heading></h2><p id=rank></p><div id=points></div><p id=note></p></div>
+</section>
+</div>
+<details class=card>
+<summary>How to read and check these results</summary>
+<p>Move B from 1 to 40. For t = 3, the second independent point appears at b = 9. For t = 40, the third appears at b = 7. The lower bound can change as the search expands. The rank of each curve stays fixed.</p>
+<p>The initial search tested 1 ≤ m ≤ 5,000 and 1 ≤ b ≤ 40, with m and b coprime. Each displayed point adds an independent square class [U + 1]. The representatives in brackets may include square factors, as in [2197] = [13].</p>
+<p>Check that V² = U(U + 1)(U + 4c), x = (V/U − 1)/2, and |z| = |4c/U − U|/4. The denominator of x may differ from b. Section 2 of the preprint gives the upper bound for prime c. The initial search does not determine how often each rank occurs in the infinite family.</p>
+</details>
+</main>
+<script>
+const curves=/*DATA*/;
+const $=s=>document.getElementById(s), fmt=n=>n.toLocaleString('en-US');
+let active=3;
+const nodes=curves.map(q=>{
+  const btn=document.createElement('button');
+  btn.onclick=()=>choose(q.t);
+  $('grid').appendChild(btn);
+  return btn;
+});
+for(const t of [1,3,16,40,55,201,366]){
+  const btn=document.createElement('button');
+  btn.textContent='t = '+t;
+  btn.onclick=()=>choose(t);
+  $('examples').appendChild(btn);
+}
+function choose(t){
+  active=Math.max(1,Math.min(500,Math.round(t)||1));
+  $('t').value=active;
+  update();
+}
+function update(){
+  const B=+$('bound').value;
+  $('val').textContent=B;
+  let count2=0,count3=0,exact=0;
+  for(const q of curves){
+    const n=q.points.filter(p=>p[0]<=B).length;
+    const btn=nodes[q.t-1];
+    btn.className='r'+n;
+    btn.title='t = '+q.t+' • c = '+fmt(q.c)+' • rank ≥ '+n;
+    btn.setAttribute('aria-label',btn.title);
+    btn.setAttribute('aria-pressed',q.t===active);
+    count2+=n>=2;count3+=n>=3;exact+=n===q.top;
+  }
+  $('n2').textContent=count2;
+  $('n3').textContent=count3;
+  $('exact').textContent=exact;
+  const q=curves[active-1], points=q.points.filter(p=>p[0]<=B),n=points.length;
+  $('heading').textContent='c = '+fmt(q.c)+(q.top?'  ·  prime':'  ·  composite');
+  $('rank').textContent=q.top?(q.top===n?'Exact rank '+n:'Rank between '+n+' and '+q.top):'Rank ≥ '+n;
+  $('points').innerHTML=points.map(([b,u,v,x,z,s])=>'<div class=pt><b>x = '+x+'</b> &nbsp; |z| = '+z+'<br>U = '+u+' &nbsp; V = '+v+'<br>b = '+b+' &nbsp; Square class ['+s+']</div>').join('');
+  $('note').textContent=q.top?'Primes contributing to the upper bound in Section 2 — '+q.primes.join(', ')+'.':'The upper bound in Section 2 requires prime c. Here c is composite.';
+  if(q.points.length>n)$('note').textContent+=' The next independent class appears at B = '+q.points[n][0]+'.';
+}
+$('bound').oninput=update;
+$('t').onchange=e=>choose(+e.target.value);
+update();
+</script></html>

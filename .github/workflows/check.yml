@@ -1,0 +1,19 @@
+name: Verification checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release file integrity
+        run: sha256sum -c SHA256SUMS
+      - name: Reproduce tables and check the manuscript
+        run: python3 -B verify.py --details

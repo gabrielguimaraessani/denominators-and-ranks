@@ -1,0 +1,1097 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,ragged2e,fancyhdr}
+\usepackage[left=20mm,right=20mm,top=20.8mm,bottom=21.5mm,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F48}
+\definecolor{teal}{HTML}{00776E}
+\definecolor{soft}{HTML}{4B6275}
+\definecolor{ice}{HTML}{EDF6F5}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Denominators of Rational Solutions and Ranks of Elliptic Curves},pdfauthor={Gabriel Magalhães Nunes Guimarães},pdflang={en-US},bookmarksnumbered=false}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries NUMBER THEORY\quad\textcolor{soft}{/}\quad PAPER 02}
+\fancyhead[R]{\sffamily\small\color{soft}Draft for independent review}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}Denominators and ranks \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ttl}[2]{{\sffamily\bfseries\color{teal}\small #1\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\strong}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\captn}[1]{\par{\sffamily\small\color{soft}#1\par}}
+\newcommand{\block}[1]{\par\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\RaggedRight #1}}\par\endgroup\vspace{2pt}}
+\renewcommand{\proofname}{Proof}
+\begin{document}
+\color{ink}\RaggedRight
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+
+\setlength{\emergencystretch}{2em}
+
+
+% ---------- abstract ----------
+\pdfbookmark[0]{Abstract and main results}{inicio}
+\phantomsection\label{p:inicio}
+\ttl{PREPRINT \quad / \quad 26 DECEMBER 2026}{Denominators of Rational Solutions\\and Ranks of Elliptic Curves}
+{\large\textbf{Gabriel Magalhães Nunes Guimarães}}\quad
+{\sffamily\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233}}\par
+\subt{Abstract}
+We study rational solutions of
+\[
+ z^2=(x^2-c)((x+1)^2-c),\qquad x>\sqrt c,
+\]
+via the elliptic curve $E_c:V^2=U(U+1)(U+4c)$. For $c=20t^2-1$ and $t$ a positive integer, we prove that the set of $2$-adic valuations of the reduced denominators of $x$ has the form
+\[
+ S_c=\{1\}\cup\{e_*,e_*+1,\ldots\}.
+\]
+Here $e_*$ is the least exponent greater than 1. If the rank is 1, then $e_*=3+v_2(t)$. In every residue class modulo every power of 2, we construct infinitely many positive integers $t$ with $e_*=2$. In these examples, $c$ is composite and the rank is at least 2.
+
+For every fixed integer $M\ge1$, we construct infinitely many rational parameters $t\equiv289\pmod{2M}$ in each nonempty open subinterval of $(1/4,\infty)$ for which the rank is at least 3. We study the limits of this construction using integral points and rank bounds over function fields.
+
+For prime $c$, an obstruction obtained from tangents to two auxiliary conics gives an upper bound on the rank. Among the 164 integers $1\le t\le500$ for which $c$ is prime, our certificates determine 123 ranks, eight of which are 3, and 146 sets $S_c$.
+
+\includegraphics[width=.94\linewidth]{progress.pdf}
+\captn{\strong{Figure 1.} Exact results before and after applying the tangent obstruction and extending the point search. Each bar represents the same 164 curves.}
+
+\block{\strong{Open question in this study.} Are there infinitely many positive integers $t$ such that $\rk E_{20t^2-1}(\Q)\ge3$? The construction for rational parameters leaves this question open.}
+\captn{\strong{Keywords.} Elliptic curves, rational points, denominators, Pell equations, $2$-descent, Mordell--Weil rank.}
+
+\newpage
+
+% ---------- introduction ----------
+\pdfbookmark[0]{Introduction and reading guide}{intro}
+\phantomsection\label{p:intro}
+\ttl{INTRODUCTION}{Which fractions can occur?}
+Start with two numbers that differ by one, $x$ and $x+1$. Square each, subtract the same constant $c$ from each square, and multiply the results. When is the product itself a square?
+
+Take $c=19$. No integer $x$ works. One factor leaves remainder 1 upon division by 4 and the other leaves remainder 2. Their product leaves remainder 2, which a square cannot do. If we allow fractions, however, $x=9/2$ gives
+\[
+ \left(\frac{81}{4}-19\right)\left(\frac{121}{4}-19\right)
+ =\frac54\,\frac{45}{4}=\left(\frac{15}{4}\right)^2.
+\]
+The point $P=(4,40)$ on $E_{19}$ gives this solution. Doubling $P$ on the curve gives $x=163/24$. The first denominator, 2, contains one factor of 2. The next, $24=2^3\cdot3$, contains three. Why did we skip the exponent 2? Could some other solution have exactly two factors of 2 in its denominator?
+
+\par\includegraphics[width=.96\linewidth]{doublings.pdf}
+\captn{\strong{Figure 2.} Seven solutions for $c=19$, starting with $P$ and doubling six times. The denominator can grow rapidly even when the values of $x$ remain close.}
+\subt{Origin of the family}
+The identity used to pass to the cubic appears in Gaitanas [Ga]. In Euler's formula II [Eu], $N=(uX^2-1)(uY^2+1)+1$, taking $u=1$, $X=4t$ and $Y=2$ gives $N=80t^2-4=4c$. The cubic belongs to the family of Euler's concordant forms studied by Ono [On]. Its rank is the maximum number of independent points of infinite order over the field in question.
+\subt{Reading guide}
+\strong{Denominators and examples.} Sections 1 and 2 answer the question for $c=19$ and give the general classification. Sections 3 and 4 distinguish integral from rational parameters.
+
+\strong{Ranks and data.} Sections 5 and 6 explain the bounds and the computational checks. Sections 7--10 examine the rank as the parameter varies. The appendix gives certificates for all eight examples of rank 3. None of the arguments assumes the Birch and Swinnerton-Dyer conjecture.
+
+\newpage
+
+% ---------- expoentes ----------
+\pdfbookmark[0]{1. Classification of the exponents}{expoentes}
+\phantomsection\label{p:expoentes}
+\ttl{1 \quad THEOREM 1}{The possible sets of exponents}
+
+Let \(c>0\) be an integer with \(c\equiv3\pmod4\). We study the solutions of
+\[
+ z^2=(x^2-c)((x+1)^2-c),\qquad x,z\in\mathbb Q,\qquad x>\sqrt c.
+\]
+Write \(\nu=v_2\), normalized by \(\nu(2)=1\), and set \(e(x)=\nu(\operatorname{den}x)\), where the denominator is positive and taken in lowest terms. Let \(S_c\) be the set of all values of \(e(x)\) and put
+\[
+ H_c=\{\,\nu(2x+1): e(x)=1\,\}.
+\]
+Both sets range over the solutions above. If \(x=a/d\) with \(d\) odd, then the integer \((a^2-cd^2)((a+d)^2-cd^2)\) is congruent to \(2\) modulo \(4\). Yet it is the square of the rational number \(d^2z\), hence an integer square. This is impossible, so \(0\notin S_c\). When \(e(x)=1\), writing \(x=a/(2D)\) with \(a,D\) odd shows that \(\nu(2x+1)\ge1\).
+
+\strong{Theorem 1.} Suppose \(1\in S_c\) and set \(m=\min H_c\). Exactly one of the following two cases occurs.
+\[
+\begin{array}{c|l}
+ H_c & S_c \\ \hline
+ \{m\} & \{1\}\cup\{m+2,m+3,\ldots\}\\
+ \{m,m+1,m+2,\ldots\} & \{1\}\cup\{m+1,m+2,\ldots\}.
+\end{array}
+\]
+In the second case, any two solutions with \(e(x)=1\) and distinct values of \(\nu(2x+1)\) yield two independent points on
+\[
+ E_c:\quad V^2=U(U+1)(U+4c).
+\]
+In particular, the second case requires rank at least \(2\). We do not assume that \(c\) is prime.
+
+\subt{From the quartic to the elliptic curve}
+
+Write \(T=x(x+1)-c\). Since \(T^2-z^2=c\) and \(T>0\), the point
+\[
+ U=2(T-z),\qquad V=(2x+1)U
+\]
+lies on \(E_c(\mathbb Q)\) with \(U>0\). Changing the sign of \(z\) replaces \(U\) by \(4c/U\). For a point \(P\) with abscissa \(u_P=U>0\), use the signed coordinate \(y_P=V/U\). Then
+\[
+ y_P^2=u_P+(4c+1)+4c/u_P,\qquad
+ x=\frac{|y_P|-1}{2},\qquad z=\frac{4c/u_P-u_P}{4}.
+\]
+These formulas give a solution on the chosen branch, since
+\(x(x+1)-c=(u_P+4c/u_P)/4>\sqrt c\), with strict inequality because \(c\) is not a square, and \(x>-1/2\).
+
+If \(\nu(u_P)\) is \(0\) or \(2\), the expression for \(y_P^2\) is even and \(e(x)=1\). The case \(\nu(u_P)=1\) would make \(y_P\) odd in \(\mathbb Q_2\) and give \(e(x)=0\), already ruled out. If \(\nu(u_P)<0\), then \(2\nu(y_P)=\nu(u_P)\). The cases \(\nu(u_P)>2\) reduce to the preceding ones under the substitution \(u_P\mapsto4c/u_P\). Thus every solution has a representative of one of the following types, with either sign of \(V\) allowed.
+\[
+ \begin{array}{c|c|c|c}
+ \text{type}&\nu(u_P)&\nu(y_P)&e(x)\\ \hline
+ A&2& h(P)\ge1&1\\
+ B_r,\ r\ge1 &-2r&-r&r+1
+ \end{array}
+\]
+Here \(h(P)=\nu(y_P)\) for \(P\in A\). Write \(B=\bigcup_{r\ge1}B_r\) and let \(\mathcal O\) denote the point at infinity.
+
+\newpage\phantomsection\label{p:adicao}\ttl{1 \quad THEOREM 1 / PROOF}{How addition changes the exponents}
+\strong{Addition lemma.} The following rules hold.
+\[
+\begin{aligned}
+ P,Q\in A,\quad Q\ne-P &\ \Longrightarrow\
+ P+Q\in B_{\nu(y_P+y_Q)},\\
+ R\in B_r,\quad P\in A &\ \Longrightarrow\ R\pm P\in A,\\
+ R\in B_r &\ \Longrightarrow\ 2R\in B_{r+1}.
+\end{aligned}
+\]
+
+\textit{Proof.} For \(P,Q\in A\) and \(Q\ne\pm P\), we have
+\[
+ (y_P-y_Q)(y_P+y_Q)=(u_P-u_Q)\bigl(1-4c/(u_Pu_Q)\bigr).
+\]
+The right-hand side is nonzero. The secant has slope
+\[
+ \lambda=\frac{u_Py_P-u_Qy_Q}{u_P-u_Q}
+         =y_Q+\frac{u_P-4c/u_Q}{y_P+y_Q}.
+\]
+The numerator of the last fraction is a unit at \(2\). Thus, for \(k=\nu(y_P+y_Q)\ge1\), we have \(\nu(\lambda)=-k\) and
+\(\nu(u_{P+Q})=\nu(\lambda^2-(4c+1)-u_P-u_Q)=-2k\).
+The abscissa is positive since the secant \(V=\ell(U)\) gives
+\(u_Pu_Qu_{P+Q}=\ell(0)^2\) and the valuation rules out zero.
+For \(P=Q\) we use the duplication formula
+\[
+ u_{2P}=\frac{(u_P^2-4c)^2}{4V_P^2}.
+\]
+For \(P\in A\), the valuation is \(-2(h(P)+1)\), as required. For \(P\in B_r\), we have \(\nu(V_P)=-3r\), so the valuation is \(-2(r+1)\).
+
+For \(R\in B_r\) and \(P\in A\), expanding the secant formula gives
+\[
+ u_{R\pm P}=
+ \frac{(u_R+u_P)(u_Ru_P+4c)+2(4c+1)u_Ru_P\mp2V_RV_P}
+ {(u_R-u_P)^2}.
+\]
+The three terms in the numerator have valuations \(2-4r\), \(3-2r\) and \(3+h(P)-3r\). The first is strictly less than the other two. The denominator has valuation \(-4r\), so \(\nu(u_{R\pm P})=2\). The same product identity for the abscissas gives positivity. \hfill\(\square\)
+
+\subt{The first index determines all the others}
+
+Every \(R\in B_r\) is a sum of two points in \(A\), since \(R=(R-P)+P\) for any \(P\in A\). The least index \(r\) attained is thus the minimum valuation of a nonzero sum \(y_P+y_Q\) with \(P,Q\in A\). If all values of \(h\) equal \(m\), the minimum is \(m+1\), attained at \(P=Q\). Otherwise, adding a point of value \(m\) to one of higher value gives the minimum \(m\). Doubling yields all larger indices, proving the description of \(S_c\).
+
+In the second case, given \(h(P)=k\ge m\), take \(R\in B_k\) and \(S=P+R\in A\). Since \(S-P=R\), the first rule gives \(\nu(y_S-y_P)=k\). Thus \(h(S)>k\), as the sum of two units at \(2\) is even. If \(h(S)>k+1\), choose \(R'\in B_{k+1}\). Then \(\nu(y_{S+R'}-y_S)=k+1\), so \(h(S+R')=k+1\). Induction gives the stated form of \(H_c\).
+
+\subt{Why distinct values imply independence}
+The set \(K=\{\mathcal O\}\cup A\cup B\) is a subgroup of \(E_c(\mathbb Q)\). Negation preserves types, and for \(R,S\in B\) and \(P\in A\), the sum \((R+P)+(S-P)\) lies in \(B\cup\{\mathcal O\}\). The lemma covers all other sums. Thus \(B\cup\{\mathcal O\}\) is a subgroup of index \(2\) in \(K\). Moreover, \(K\) is torsion-free since repeated doubling of any nonzero point reaches \(B\) and increases the index indefinitely.
+
+For \(P,Q\in A\) with \(h(P)\ne h(Q)\), consider the subgroup \(L\) they generate. The rules and the minimum argument hold in \(L\) with \(m_L=\min\{h(S):S\in A\cap L\}\). In particular, \(B_{m_L}\cap L\ne\varnothing\), yet none of its points is a double in \(L\), by the duplication formula. If \(P,Q\) were dependent, \(L\) would be infinite cyclic and its only subgroup of index \(2\) would be \(2L\). This contradicts what we just proved for \(L\cap(B\cup\{\mathcal O\})\). \hfill\(\square\)
+
+\newpage
+
+% ---------- primos ----------
+\pdfbookmark[0]{2. Two criteria for prime constants}{primos}
+\phantomsection\label{p:primos}
+\ttl{2 \quad VERIFICATION TOOLS}{Two criteria for prime constants}
+Throughout this page, $c$ is prime, $c\equiv3\pmod4$ and $G=E_c(\Q)$.
+\subt{Why the exponent 2 is impossible}
+Suppose $x=a/d$ is in lowest terms and $d=4D$ with $D$ odd. Then $M=a(a+d)-cd^2\equiv5\pmod8$ and $Z=d^2|z|$ is an integer because its square is an integer. Since $M^2-Z^2=cd^4$ and $M>0$, the positive integers $(M\pm Z)/2$ have sum $M$ and product $64cD^4$. One is odd and the other is a multiple of 64. Since $\gcd(M,D)=1$, each prime dividing $D$ divides just one factor. The odd factor is a fourth power or $c$ times a fourth power, even if $c\mid D$. It must be congruent to 5 modulo 8, but its only possible residues are 1, 3 and 7. \hfill$\square$
+\subt{How a finite set of primes bounds the rank}
+Let $H=\{\OO\}\cup\{(U,V)\in G:U\ge0\}$. This subgroup consists of the rational points on the real identity component and has index 2 because the other component contains $(-1,0)$. Write $[w]$ for the square class of $w$. Define $\chi(\OO)=[1]$ and $\chi(U,V)=[U+1]$ on $H$. Then
+\[
+ \dim_{\mathbb F_2}\chi(H)=\rk G\ \le\ \#\mathcal P_c,\qquad
+ \mathcal P_c=\{p\text{ prime}:p\mid(4c-1),\ p\equiv1\pmod4\}.
+\]
+\strong{The square class map.} Evaluating $U(U+1)(U+4c)-\ell(U)^2$ at $-1$ for a secant or tangent $V=\ell(U)$ gives $\prod_i(1+U_i)=\ell(-1)^2$. A vertical line gives equal classes. Thus $\chi$ is a homomorphism. The only point of order 2 in $H$ is $T_0=(0,0)$, whose class is trivial. The duplication formula on page~\pageref{p:adicao} shows that $T_0$ is not a double in $G$, since this would require $U^2=4c$. Hence every torsion point in $H$ has an odd multiple equal to $\OO$ or $T_0$ and therefore has trivial class. Independent classes give points that are independent even modulo torsion. Indeed, if a nontrivial integer combination were torsion, dividing the coefficients by their largest common power of 2 would still give a torsion point, now with at least one odd coefficient.
+
+\strong{Support.} For $U>0$, every negative valuation of $U$ is even by the curve equation. If $v_p(U)>0$ is odd, then $p$ divides $4c$. By the argument on page~\pageref{p:expoentes}, $v_2(U)$ is even. Thus $[U]=[1]$ or $[c]$. Adding $T_0$ replaces $U$ by $4c/U$ and preserves $\chi$. We may therefore assume $U=w^2$. If $v_p(U+1)$ is odd, it is positive, and the curve equation forces $p\mid4c-1$. Then $p$ is odd and $w^2\equiv-1\pmod p$. Hence $p\equiv1\pmod4$ and the image of $\chi$ lies in the span of the classes of primes in $\mathcal P_c$.
+
+\strong{Kernel.} We have $\ker\chi=2G+\langle T_0\rangle$. Indeed, if $V\ne0$, then $U(2R)+1=(U^2+2U+4c)^2/(4V^2)$ for $R=(U,V)$. Conversely, take a point of the kernel other than $\OO,T_0$. After the translation above, $U,U+1,U+4c$ are all squares. Let $r_1,r_2,r_3$ be their positive square roots and set
+\[
+ W=U+r_1r_2+r_1r_3+r_2r_3,\qquad L=(r_1+r_2)(r_1+r_3)(r_2+r_3).
+\]
+Since $W=(r_1+r_2)(r_1+r_3)$, with analogous expressions for $W+1,W+4c$, we have $(W,L)\in G$. Its tangent has slope $r_1+r_2+r_3$ and ordinate $-r_1r_2r_3$ at $U$, giving the desired double up to sign. By the Mordell--Weil theorem [Si, VIII], $G$ is finitely generated. Since $|G[2]|=4$, we obtain $[G:2G]=2^{2+\rk G}$ and $[H:\ker\chi]=2^{\rk G}$. \hfill$\square$
+
+\newpage
+
+% ---------- posto1 ----------
+\pdfbookmark[0]{Rank one and Pell families}{posto1}
+\phantomsection\label{p:posto1}
+\ttl{2 \quad CONSEQUENCES}{From rank one to a family without gaps}
+
+\strong{Rank one.} Let \(c=20t^2-1\) for an integer \(t\ge1\). The point \(P=(4,40t)\) lies in \(A\) and satisfies \(h(P)=1+\nu(t)\). If the rank is \(1\), Theorem 1 gives
+\[
+ S_c=\{1\}\cup\{3+\nu(t),4+\nu(t),\ldots\}.
+\]
+Thus a single solution with \(2\le e(x)<3+\nu(t)\) proves that the rank is at least \(2\). For example, when \(t=2\), the rank of \(E_{79}\) is \(1\) by the bound on page~\pageref{p:primos}, since \(315=3^2\cdot5\cdot7\). Therefore \(S_{79}=\{1,4,5,\ldots\}\).
+
+\strong{A Pell subfamily.} If \(a+b\sqrt{65}=(8+\sqrt{65})^{2j+1}\) and \(t=2a\) for an integer \(j\ge0\), the binomial expansion shows that \(\nu(a)=3\) and \(b\) is odd. The points \(P=(4,80a)\) and \(Q=(324,46800b)\) satisfy \(h(P)=5\) and \(h(Q)=2\). Theorem 1 gives every exponent from \(3\) onwards. If \(c\) is prime, the criterion on page~\pageref{p:primos} excludes \(2\), so \(S_c=\{1,3,4,\ldots\}\). This already occurs for \(c=5119\).
+
+\subt{A family in which every positive exponent occurs}
+
+Choose an odd integer \(k\ge1\) and an integer \(j\ge0\). Define positive integers \(w,r,a,b,t\) by
+\[
+\begin{aligned}
+ w+r\sqrt{80}&=3(9+\sqrt{80})^k,\\
+ D&=(20r^2+1)(16r^2+1),\\
+ a+b\sqrt D&=(2rw+\sqrt D)^{2j+1},\qquad t=ra .
+\end{aligned}
+\]
+Then \(w^2-80r^2=9\), and \(w,r\) are both odd by the binomial expansion. Hence \(D=(2rw)^2+1\). The second norm gives \(1+a^2=Db^2\). In the second binomial expansion, the term contributing to \(a\) with a single factor of \(2rw\) has valuation \(1\), while all the others have valuation at least \(3\). It follows that \(\nu(a)=1\) and \(b\) is odd.
+
+For \(c=20t^2-1\), in addition to \(P=(4,40t)\), take
+\[
+ Q=\bigl(4(20r^2+1),\,40rDb\bigr).
+\]
+We have \(u_Q+1=5(16r^2+1)\) and \(u_Q+4c=80r^2Db^2\), which verify the equation of \(E_c\). Both points lie in \(A\), and
+\[
+ h(P)=\nu(10t)=2,\qquad
+ h(Q)=\nu\bigl(10r(16r^2+1)b\bigr)=1.
+\]
+Theorem 1 shows that the points are independent and that \(S_c=\{1,2,3,\ldots\}\). For fixed \(k\), the value of \(a\) increases strictly with \(j\), giving infinitely many distinct values of \(c\). All these values of \(c\) are composite by the criterion on page~\pageref{p:primos}, since \(2\in S_c\).
+
+\strong{Example.} For \(k=1\) and \(j=0\), we obtain \(w=27\), \(r=3\), \(D=26245\), \(a=162\), \(b=1\), \(t=486\) and \(c=4723919\). The sum of \(P=(4,19440)\) and \(Q=(724,3149400)\) has abscissa \(52309/36\) and ordinate \(-1364818735/216\). The inverse formulas give
+\[
+ x=\frac{443453}{204},\qquad z=\frac{120179915}{41616}.
+\]
+Here \(e(x)=2\). Repeatedly doubling this sum gives the successive exponents \(3,4,5,\ldots\).
+
+\newpage
+
+% ---------- finito ----------
+\pdfbookmark[0]{The finite test}{finito}
+\phantomsection\label{p:finito}
+\ttl{2 \quad COROLLARY TO THEOREM 1}{A finite test covering all solutions}
+For a prime $c$ with $c\equiv3\pmod4$ and $1\in S_c$, define the second exponent by
+\[
+     e_*=\min(S_c\setminus\{1\}).
+\]
+By Theorem 1, knowing $e_*$ determines the entire set $S_c$. The difficulty is that the definition of $m=\min H_c$ may involve infinitely many solutions.
+
+\strong{Corollary.} Let $P_1,\ldots,P_r$ be points in $K$ whose classes form a basis of $\chi(H)$, with $K$ as on page~\pageref{p:adicao} and $H$ as on page~\pageref{p:primos}. Form the sums $\sum_i\epsilon_iP_i$ with $\epsilon_i\in\{0,1\}$. Keep only the sums of type $A$ and form the list $\mathcal L$ of their $h$ values. The list has $2^{r-1}$ entries, counted with multiplicity, and
+\[
+ m=\min\mathcal L,\qquad
+ e_*=\begin{cases}m+2,&\text{if all entries agree},\\
+                    m+1,&\text{otherwise}.\end{cases}
+\]
+\textit{Proof.} Adding $T_0$ replaces $U$ by $4c/U$. For $U>0$, exactly one of these two abscissas has valuation either $2$ or less than zero, by the classification on page~\pageref{p:expoentes}. Hence
+\[
+ H=K\oplus\langle T_0\rangle,\qquad
+ G=H\oplus\langle(-1,0)\rangle,\qquad 2G=2K.
+\]
+By the description of the kernel of $\chi$ on page~\pageref{p:primos}, we have $K/2K\simeq\chi(H)$. The chosen sums represent each class exactly once. Since $B\cup\{\OO\}$ has index 2 in $K$ and contains $2K$, half of the classes lie in $A$.
+
+Every nonzero point in $2K$ belongs to some $B_j$ with $j\ge m+1$. This follows from the duplication formula and the fact that the smallest index in $B$ is $m$ or $m+1$. If $P,S\in A$ are distinct points in the same class, the addition lemma gives $\nu(y_S-y_P)\ge m+1$. Thus $h(P)=m$ if and only if $h(S)=m$. The list therefore detects both the true minimum and the existence of any larger value. The formula follows from Theorem 1. \hfill$\square$
+
+\block{\strong{Rank alone does not suffice.} For $t=192$, we obtain $\mathcal L=(3,3,5,7)$ and $e_*=4$. For $t=196$, we obtain $(2,2,3,4)$ and $e_*=3$. For $t=254$, we have $(2,2,2,2)$ and $e_*=4$. All three curves have rank 3. In the last case, independent points have the same value of $h$.}
+
+
+\subt{When the list suffices}
+For $t=1$, we have $4c-1=75=3\cdot5^2$. The bound on page~\pageref{p:primos} and the point $(4,40)$ give rank 1. Thus $S_{19}=\{1,3,4,\ldots\}$. The gap observed in the introduction persists for every rational solution on the chosen branch.
+
+In general, a list of independent points gives a lower bound on the rank. To apply the corollary, we must also show that the classes span the entire image of $\chi$. One way to do so is to find an upper bound equal to the number of independent classes found.
+
+\newpage
+
+% ---------- pell ----------
+\pdfbookmark[0]{3. Integers in every residue class modulo powers of two}{pell}
+\phantomsection\label{p:pell}
+\ttl{3 \quad INTEGER PARAMETERS}{All exponents in every residue class modulo a power of two}
+
+We call an integer parameter $t\ge1$ \emph{complete} if, for $c=20t^2-1$, the set $S_c$ of exponents of $2$ in the reduced denominators of the solutions is $\{1,2,3,\ldots\}$. As before, $\nu=v_2$, $E_c:V^2=U(U+1)(U+4c)$, and $h(Q)=\nu(V/U)$ for points with $U>0$ and $\nu(U)=2$.
+
+\strong{Theorem 2.} For every $k\ge1$ and every residue class $r$ modulo $2^k$, there are infinitely many complete positive integers $t\equiv r\pmod{2^k}$. In these constructions, $c$ is composite and $E_c(\Q)$ has rank at least 2. In particular, for every $n\ge0$ there are infinitely many complete parameters with $\nu(t)=n$.
+
+\subt{Three explicit sequences}
+For each row of the table and each $j\ge0$, define
+\[
+ z_j+t_j\sqrt D=(z_0+t_0\sqrt D)(A+B\sqrt D)^j.
+\]
+Here $z_j$ is an auxiliary coordinate in Pell's equation. To compute points on $E_c$, we abbreviate $t=t_j$ and $z=z_j$.
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Family & $D$ & $A$ & $B$ & $z_0$ & $t_0$\\
+\midrule
+I &707840&1268254270081&1507435653&1659&2\\
+II&104980&52489&162&157470&486\\
+III&10125140&8109463280009924169&2548540814776502&11137654&3496\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row, $A^2-DB^2=1$ and $A\equiv1\pmod4$. The recurrences $z_{j+1}=Az_j+DBt_j$, $t_{j+1}=Bz_j+At_j$ show that both sequences are positive and strictly increasing. The norm $z_j^2-Dt_j^2$ is constant.
+
+\strong{Family I.} The norm gives $z^2=553(64c-79)$. Here $z$ is odd, and the point $Q$ with coordinates
+\[
+ U=\frac{252c}{64c-79},\qquad V=U\frac{316(4c-1)}{3z}
+\]
+satisfies $\nu(U)=2$ and $h(Q)=2$. Indeed, the identities $U+1=79(4c-1)/(64c-79)$ and $U+4c=64c(4c-1)/(64c-79)$ verify the curve equation. We use the odd indices $j$. Since $B,z_j,A$ are odd and $t_0$ is even, these indices give precisely the odd terms of $t_j$.
+
+\strong{Families II and III.} Take $(u,f,g)=(181,5249,5)$ and $(588069,506257,1653)$, respectively. Direct calculation gives
+\[
+ D=20f,\quad u(4u+1)=fg^2,\quad z^2=f(u-1+20t^2).
+\]
+The last identity follows from the norm. Hence $Q=(4u,4gz)$ lies on $E_c$ and $\nu(4u)=2$. Since $\nu(z_0)=\nu(B)=1$, the recurrences give $\nu(z_j)=1$ and $t_j\equiv t_0\pmod4$ for every $j$. Thus $h(Q)=1$.
+
+\newpage
+\ttl{3 \quad PROOF}{Prescribing the residue class of the parameter}
+
+At the chosen indices, $P=(4,40t)$ has $h(P)=1+\nu(t)$, which differs from $h(Q)$. The smaller value is always 1. By the addition lemma and Theorem 1, $P,Q$ are independent, their sum realizes exponent 2, and successive doublings of the sum realize all higher exponents. The point $P$ realizes exponent 1. The obstruction to exponent 2 for prime $c$, proved on page~\pageref{p:primos}, implies that $c$ is composite.
+
+\subt{An exact identity for differences}
+For $i\ne j$ we prove that
+\[
+ \boxed{\ \nu(t_i-t_j)=e+\nu(i-j),\qquad
+ e=\begin{cases}0&\text{in family I},\\2&\text{in families II and III}.\end{cases}\ }
+\]
+Write $(A+B\sqrt D)^m=A_m+B_m\sqrt D$, $m\ge1$. Since $4\mid D$ and $A\equiv1\pmod4$, we have $A_m\equiv1\pmod4$. For odd $m$, the binomial expansion gives $B_m/B\equiv mA^{m-1}\equiv1\pmod2$. Since $B_{2m}=2A_mB_m$, we obtain
+\[
+ \nu(B_m)=\nu(B)+\nu(m),\qquad
+ \nu(A_m-1)=\nu(D)+2\nu(B_m)-1\ge3+2\nu(m).
+\]
+The second equality uses $(A_m-1)(A_m+1)=DB_m^2$. For $i=j+m$,
+\[
+ t_i-t_j=(A_m-1)t_j+B_mz_j.
+\]
+The second term has valuation $e+\nu(m)$, since $\nu(B)=\nu(z_j)$ equals 0 in family I and 1 in the other two families. The first term has strictly higher valuation. This proves the identity.
+
+\subt{From differences to residues}
+For every $a\ge1$, the map $j\mapsto(t_j-t_0)/2^e$ is well defined and injective modulo $2^a$, hence bijective on this finite set. Each residue class of indices modulo $2^a$ gives infinitely many distinct parameters because the sequence is strictly increasing.
+
+In family I, the odd indices give every odd residue modulo $2^k$. Families II and III cover all residues congruent to 2 and 0 modulo 4, respectively. For $k>2$, take $a=k-2$ in these two families. For $k\le2$, their initial residues already suffice. Finally, take $r=2^n$ and $k=n+1$ to prescribe $\nu(t)=n$. \hfill$\square$
+
+\includegraphics[width=\linewidth]{residues.pdf}
+\captn{\strong{Figure 3.} All residues modulo 16. For example, $t_0=3496$ in family III leaves remainder 8. The same remainder recurs at every index divisible by 4 in this family.}
+\block{\strong{Scope.} The three sequences prove density in the $2$-adic topology. Each grows exponentially, so together they give only $O(\log X)$ terms up to $X$. The proof establishes neither positive natural density nor the existence of a family of rank at least 3.}
+
+\newpage
+
+% ---------- racionais ----------
+\pdfbookmark[0]{4. Rational parameters with three independent points}{racionais}
+\phantomsection\label{p:racionais}
+\ttl{4 \quad RATIONAL PARAMETERS}{Three independent points in every interval}
+
+\strong{Theorem 3.} For every integer $M\ge1$ and every nonempty open interval $I\subset(1/4,\infty)$, there are infinitely many $t\in I\cap\Q$ such that, writing $t=n/q$ in lowest terms, we have
+\[
+ (q,2M)=1,\qquad n\equiv 289q\pmod{2M},\qquad
+ \rk E_{20t^2-1}(\Q)\ge3 .
+\]
+On each of these curves we can choose three independent points with the same three abscissas
+\[
+ 4,\qquad A=1156,\qquad B=\frac{1237^2}{584^2}.
+\]
+The congruence specifies the class of 289. We make no claim that all classes modulo $M$ occur.
+
+\subt{The auxiliary curve}
+For $t_0=289$, the appendix gives points with abscissas $A$ and $B$. We seek $t$ for which the ratios
+\[
+ \frac{80t^2+A-4}{80t_0^2+A-4},\qquad
+ \frac{80t^2+B-4}{80t_0^2+B-4}
+\]
+are squares. We can then multiply each initial ordinate by a square root of the corresponding ratio. For abscissa 4 we can always take the ordinate $40t$.
+
+Set $D=65\cdot584^2$, $J=80D$, $a=D(A-4)=25538273280$, and $b=D(B-4)=10786425$. Consider the auxiliary curve and point
+\[
+ \begin{split}
+ \mathcal C&:\quad Y^2=X(X+a)(X+b),\\
+ R=(X_0,Y_0)&=(148123758515200,\ 1802912029131814016000).
+ \end{split}
+\]
+We have $0<b<a$, $X_0=Jt_0^2$, and $Y_0^2=X_0(X_0+a)(X_0+b)$. The abscissa of $2R$ is
+\[
+ \frac{1143336583399854156915839679376}{30880496222911729}.
+\]
+This fraction is in lowest terms and its denominator is coprime to 3. The substitution $X'=9X+3(a+b)$, $Y'=27Y$ gives a short Weierstrass model with integer coefficients. The abscissa of $2R$ remains nonintegral. By Nagell--Lutz [St, Theorem 18.5], $R$ has infinite order.
+
+\subt{What addition preserves}
+For $S\in\mathcal C(\Q)$ let $P=R+2S$. Apart from exceptional zeros and poles, the three ratios
+\[
+ \frac{X(P)}{X_0},\qquad \frac{X(P)+a}{X_0+a},\qquad
+ \frac{X(P)+b}{X_0+b}
+\]
+are squares. Indeed, for each root $e=0,-a,-b$ the square class of $X-e$ is multiplicative under addition, as one sees by evaluating the secant equation at $e$ [GT]. The first ratio gives $t^2=X(P)/J$. The other two are precisely the ratios we seek.
+
+\newpage
+\ttl{4 \quad PROOF}{Prescribing the sign and the congruences}
+Choosing a square root separately in each local field could yield incompatible signs. We therefore use a single rational function. For $S=(u,v)$ put
+\[
+ g(S)=\frac{u^2-ab}{2v},\qquad
+ \tau(S)=-t_0\frac{\ell_S(0)}{X_0g(S)},
+\]
+where $Y=\ell_S(X)$ passes through $R$ and $2S$. Doubling gives $X(2S)=g(S)^2$, and the secant gives $X_0X(2S)X(R+2S)=\ell_S(0)^2$. Thus
+\[
+ \tau(S)^2=X(R+2S)/J,\qquad \tau(\OO)=t_0.
+\]
+For the second equality, in the local parameter $z=-u/v$ at $\OO$ we have $u\sim z^{-2}$, $v\sim-z^{-3}$, and $g\sim-1/(2z)$. The slope of the secant is asymptotic to $-1/(2z)$, so $\ell_S(0)\sim X_0/(2z)$.
+
+\strong{Finite places.} For each prime $p\mid 2M$, continuity at $\OO$ gives a neighborhood in which $\tau(S)-t_0\in p^{v_p(2M)}\Z_p$. It contains a subgroup of finite index in $\mathcal C(\Q_p)$ [Mi, Theorem 7.1]. Hence there is an integer $N\ge1$ such that every $S=jNR$ satisfies all these conditions simultaneously. This gives the first two assertions about $n,q$ in the statement.
+
+\strong{The real place.} The real identity component, consisting of $X\ge0$ together with $\OO$, is a compact, connected Lie group of dimension 1. After rescaling, the exponential map identifies it with $\mathbb R/\mathbb Z$, since its image is an open subgroup and its kernel is a lattice of rank 1. As $R$ belongs to this component and has infinite order, the multiples of $NR$ are dense in it.
+
+On this circle, the map $S\mapsto R+2S$ covers the component twice. The preimages of $\OO$ and $(0,0)$ alternate. They are the poles and zeros of $\tau$, respectively. On the arc between consecutive such points containing $S=\OO$ in its interior, $\tau$ is positive and runs from 0 to $+\infty$ or vice versa. Thus the preimage of $I$ contains a nonempty open set and hence infinitely many $jNR$. Since $\tau$ is nonconstant and has finite fibers, we obtain infinitely many distinct parameters.
+
+\strong{Independence.} We have $c>0$, and since $t$ is integral at 2, $c\equiv3\pmod4$ in $\Z_2$. Hence $c$ is not a rational square. The square class argument on page~\pageref{p:primos} applies here even for rational $c$. On the positive component, the only point of order 2 is $(0,0)$, which cannot be a double since this would require $U^2=4c$. Thus $[U+1]$ kills torsion. The three classes $[5]$, $[1157]=[13\cdot89]$, and $[89]$ are independent. This completes the proof. \hfill$\square$
+
+\block{\strong{Numerical example.} With $S=R$ we obtain $\tau(R)\simeq96.31118$. This illustrates the formula before imposing the local conditions. Its denominator is even. Here $c$ is not a square since $20n^2-q^2$ has residue 2 modulo 3. The exact value and all three points appear in \texttt{data/rational.csv}.}
+
+\newpage
+\ttl{4 \quad THE INTEGRAL CASE}{Why fixing two abscissas limits the search}
+
+\strong{Proposition.} Fix distinct positive rational numbers $A,B$, both different from 4. Only finitely many integers $t$ give a curve $E_{20t^2-1}$ with rational points of both abscissas $A$ and $B$. The same holds for rational $t$ whose denominators have all their prime factors in a fixed finite set.
+
+\textit{Proof.} Let $V_A,V_B$ be the ordinates. Put
+\[
+ D=80A(A+1)B(B+1),\quad a=D(A-4),\quad b=D(B-4).
+\]
+On the curve $\mathcal C:Y^2=X(X+a)(X+b)$ we have the point
+\[
+ X=80Dt^2,\qquad Y=80Dt\,V_A V_B.
+\]
+Indeed, $X+a=D(80t^2+A-4)$, and similarly for $b$. The identity for $Y^2$ follows from the definition of $D$. The cubic is nonsingular because $0,-a,-b$ are distinct.
+
+Enlarge the finite set of allowed primes by adding those dividing the denominators of the coefficients and of $D$. Then $X$ is integral outside this set, and so is $Y$ by the equation. Siegel's theorem [Si, Corollary IX.3.2.1] gives only finitely many such points. Each $X$ yields at most two values of $t$. \hfill$\square$
+
+\subt{Implications for the search for an integer family}
+The proposition also holds when the extra pair ranges over a finite list. In an infinite family of integer parameters with three independent points, one of them the point of abscissa 4, at least one of the other two abscissas must take infinitely many values.
+
+For the rational parameters of Theorem 3 we obtain a complementary conclusion. In every interval and subject to the prescribed congruences, some denominators have prime factors outside any given finite set. Thus even allowing fractions whose denominators are powers of a single fixed prime would be insufficient for this construction.
+
+\subt{Relation to the literature}
+Theorem 1.1 of Loughran and Salgado [LS] concerns rank jumps of at least two on nonthin sets for geometrically rational elliptic surfaces with a bisection of arithmetic genus zero. Our construction gives three prescribed abscissas, a real condition, and a congruence class explicitly. We make no claim that the image of this construction is nonthin.
+
+\block{\strong{Order of quantifiers.} We can impose $t\equiv289\pmod{2M}$ for any $M$ fixed before choosing $t$. The resulting rational parameter may vary with $M$. This does not imply that a single $t$ satisfies all conditions simultaneously.}
+
+\newpage
+
+% ---------- tangentes ----------
+\pdfbookmark[0]{5. An obstruction from two tangents}{tangentes}
+\phantomsection\label{p:tangentes}
+\ttl{5 \quad DESCENT}{An obstruction from two tangents}
+Let $c=20t^2-1$ be prime with $t\ge1$ an integer. Recall the reduction on page~\pageref{p:primos}. The rank $r_E$ of $E_c$ is the dimension of the image of $\chi=[U+1]$ on the component consisting of $U\ge0$ together with $\OO$. The point $(4,40t)$ gives the class $[5]$. Every class is represented by a product of elements of
+\[
+ \mathcal P=\{p\text{ prime}:p\mid4c-1,\ p\equiv1\pmod4\}.
+\]
+Since $5\in\mathcal P$, each pair of classes related by multiplication by $[5]$ has exactly one positive squarefree representative $d\equiv1\pmod8$. If this class occurs and $d>1$, translating by $(0,0)$ if necessary allows us to write $U=m^2/b^2$ and obtain
+\[
+ m^2+b^2=d h^2,\qquad m^2+4cb^2=d k^2,\qquad \gcd(m,b)=1. \tag{1}
+\]
+Here $m,b,h,k$ are nonzero integers. Indeed, $h^2,k^2$ are integers since $d$ is squarefree. To test (1), we choose two primitive triples whose first two coordinates need not agree,
+\[
+ A=(r,s,\ell),\quad r^2+s^2=d\ell^2,\qquad
+ B=(u,v,w),\quad u^2+4cv^2=dw^2. \tag{2}
+\]
+Tangents to auxiliary conics also appear in computations of the Cassels pairing, for instance in [W, pp.~15--16]. We give a direct argument using square classes.
+
+\subt{Computing the obstruction}
+For each $p\mid d$, set $\epsilon_p=1$ if $rv\not\equiv su\pmod p$, and $0$ otherwise. Put $D=\prod_{p\mid d}p^{\epsilon_p}$ and $F=ru+sv-d\ell w$. For $p\in\mathcal P$ compute
+\[
+ z_p=\begin{cases}
+ svD,&p\mid d,\ p\nmid D,\\
+ sv(d/p)(D/p),&p\mid D,\\
+ -2dFD,&p\nmid d,\ p\nmid F,\\
+ \lambda D,&p\nmid d,\ p\mid F,\quad B\equiv\lambda A\pmod p .
+ \end{cases}
+\]
+In the last line, proportionality follows from nondegeneracy of the reduced conic, as shown in the proof. Each $z_p$ is a unit at $p$.
+
+\strong{Theorem 4.} If the class $[d]$ occurs, there is a unique $a\in\{0,1\}$ such that
+\[
+ \left(\frac{z_p}{p}\right)=\left(\frac{2}{p}\right)^a\qquad (p\in\mathcal P), \tag{3}
+\]
+where the symbols are Legendre symbols. The prime 5 determines $a$. If $N$ normalized classes pass the test, including the trivial class, then $r_E\le1+\lfloor\log_2 N\rfloor$.
+
+\block{\strong{Example.} For $t=10$, we have $c=1999$ and $\mathcal P=\{5,13,41\}$. With the triples in the certificates, the classes $65,41,2665$ give the signs $(-,-,-)$, $(-,+,+)$, and $(-,+,-)$, respectively, in the indicated prime order. The only admissible pattern with a negative first sign is $(-,-,+)$. Only the trivial class remains after normalization. Thus the rank is 1.}
+
+\newpage
+\ttl{5 \quad PROOF}{Why the signs must agree}
+Assume (1). Choose signs for $h,k$ such that
+\[
+ L=rm+sb-d\ell h\ne0,\qquad M=um+4cvb-dwk\ne0.
+\]
+These are the bilinear forms of the two conics in (2) evaluated at the respective solutions. For either conic write $Q(X)=x^2+jy^2-dz^2$, with $j=1$ or $4c$, and denote the associated bilinear form by $T$. If $Q(A')=Q(X)=0$ and $A'=(r',s',\ell')$, then reversing the sign of $\ell'$ or $r'$ separately gives
+\[
+ \begin{aligned}
+ T(A',X)T((r',s',-\ell'),X)&=-j(r'y-s'x)^2,\\
+ T(A',X)T((-r',s',\ell'),X)&=jd(s'z-\ell'y)^2 .
+ \end{aligned} \tag{4}
+\]
+
+\strong{Step 1.} For a prime $q\nmid 2cd$, the reduction of $Q$ is nondegenerate. If $T(A',X)\equiv0\pmod q$, the reduced vectors, both nonzero by primitivity, are proportional. Otherwise they would span a totally isotropic plane contained in its own one-dimensional orthogonal complement. Write $X\equiv\mu A'$. If $\ell'$ is a unit, reversing its sign gives $2d\mu(\ell')^2$ modulo $q$. Otherwise $r'$ is a unit and reversing its sign gives $-2\mu(r')^2$. By (4), the valuation of $T(A',X)$ is even. Thus all valuations of $LM$ away from $2cd$ are even.
+
+\strong{Step 2.} For $p\mid d$, we have $4c\equiv1\pmod p$. The ratios $r/s,u/v,m/b$ are square roots of $-1$ in the residue field. Their numerators and denominators are units since $d$ is squarefree and the triples are primitive. Reverse the signs of $r,u$ as needed to make the first two roots opposite to $m/b$. The product of the new tangent values reduces to $4svb^2$. The parity of the number of sign changes is $\epsilon_p$. By (4), $LM$ has the local square class of $svd^{\epsilon_p}$, since $4c$ is a square in $\Q_p$. Thus $LM/D$ has global class $[\pm 2^a c^f]$ and, at each $p\mid d$, the class of the indicated unit $z_p$.
+
+\strong{Step 3.} For $p\in\mathcal P$ with $p\nmid d$, the conics coincide after reduction. If a tangent value has positive valuation, Step 1 and (4) show that its unit part has class $[2d\mu]$ in the residue field, since $-1,j$ are squares there. For valuation zero we use the reduced value. In either case, changing the sign of $z$ after reduction preserves this class. Indeed, if both values are nonzero, the first identity in (4) applies. If one vanishes, the other equals $2d\mu(\ell')^2$, which also vanishes when the last coordinate is zero.
+
+We may therefore use $X=(m,b,h)$ for both tangents, since $k\equiv\pm h\pmod p$. If $F=0$ in the residue field, then $B=\lambda A$ and the product of the unit parts has class $[\lambda]$. Otherwise, when both values are units, the Gram determinant of $A,B,X$ gives
+\[
+ 2F\,T(A,X)T(B,X)=-d\det(A,B,X)^2.
+\]
+If $X=\mu A$ or $\mu B$, the product also has class $[2d\mu\cdot\mu F]=[-2dF]$. Dividing by $D$ gives the formula for $z_p$. Since $-1,c$ are squares at every $p\in\mathcal P$, (3) follows. There are $2^{r_E-1}$ realized normalized classes, which gives the bound. \hfill$\square$
+
+\newpage
+\ttl{5 \quad LOCAL REFINEMENT}{Which classes can realize exponent 3?}
+Keep $c$ prime and assume $t$ is even. The criterion on page~\pageref{p:primos} rules out exponent 2. For $d>1$ normalized as above, choose $r$ even in (2), so that $4\mid r$ and $s,\ell$ are odd. The second triple allows us to choose odd integers $H_0,K_0$ with
+\[
+ dH_0^2\equiv1\pmod{16},\qquad dK_0^2\equiv1\pmod{64},\qquad
+ u-dwK_0\equiv2\pmod4.
+\]
+Indeed, $d\equiv1\pmod8$ guarantees the roots. If $u,w$ are odd, the sign of $K_0$ settles the last condition. If both are even, $v$ is odd and $(u/2)^2+cv^2=d(w/2)^2$. Since $c\equiv7\pmod8$, this forces $u/2$ to be odd and $4\mid w/2$. Define the odd unit
+\[
+ R_d=(r-d\ell H_0)\,\frac{u-dwK_0}{2}\,D.
+\]
+\strong{Criterion.} If (1) realizes $[d]$, the exponent $e$ of 2 in the denominator of the corresponding $x$ satisfies
+\[
+ \begin{array}{c|cc}
+ R_d\bmod8&3,5&1,7\\ \hline
+ e&3&\ge4
+ \end{array}
+\]
+
+\textit{Proof.} In the first equation of (1), exactly one of $m,b$ is odd and the other is divisible by 4. If $4\mid m$, dividing the second equation by 4 would give a square congruent to $3$ or $7$ modulo 8. Hence $m$ is odd. With $\beta=b/m$, $H=h/m$, and $K=k/m$, we can adjust the signs so that $H\equiv H_0\pmod8$ and $K\equiv K_0\pmod{32}$. Indeed, $dH^2\equiv1\pmod{16}$ and $dK^2\equiv1\pmod{64}$, and two odd units with equal squares modulo $2^a$ agree up to sign modulo $2^{a-1}$.
+
+Now $L/m=r+s\beta-d\ell H$ is odd and $M/m=u+4cv\beta-dwK$ has valuation 1. The global class from Step 2 gives
+\[
+ \frac{LM}{2m^2D}\equiv\pm1\pmod8,\qquad
+ \frac{LM}{2m^2D}\equiv R_d+\beta\pmod8.
+\]
+The first congruence uses $c\equiv-1\pmod8$. For the second, $D^{-1}\equiv D\pmod8$ and multiplying $\beta$ by an odd unit preserves its residue. Thus $\beta\equiv4\pmod8$ precisely when $R_d\equiv3,5\pmod8$. Since $U=m^2/b^2$ and $(V/U)^2=U+4c+1+4c/U$, the exponent is $1+v_2(b)$. \hfill$\square$
+
+\strong{Why the test suffices to exclude 3.} If $e=3$, choose the representative with $U$ a square. A positive valuation of $U$ would require $v_2(U)=6$, which is impossible since $(V/U)^2\cdot U/4\equiv c\equiv7\pmod8$. Thus $v_2(U)=-4$ and $[U+1]$ has a representative $d\equiv1\pmod8$. For $d=1$ the local calculation also applies, taking $A=(0,1,1)$, $B=(1,0,1)$, $H_0=1$, $K_0=-1$, and $D=1$. The first two steps of the proof still apply and give $R_1=-1$. Hence if all surviving nontrivial classes give $R_d\equiv\pm1\pmod8$, exponent 3 is impossible.
+
+\newpage
+
+% ---------- amostra ----------
+\pdfbookmark[0]{6. The sample of 164 curves}{amostra}
+\phantomsection\label{p:amostra}
+\ttl{6 \quad FINITE SAMPLE}{Ranks and exponents for 164 curves}
+We consider all $1\le t\le500$ with $c=20t^2-1$ prime. The tangent obstruction lowered the upper bound for 34 curves. For 32 of them the new bound matched the known lower bound. New rational points settled another 24 cases. The number of known ranks rose from $67$ to $99$ and then to $123$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stage&Rank 1&Rank 2&Rank 3&Undetermined\\
+\midrule
+Intermediate stage &43&17&7&97\\
+After the obstruction &73&19&7&65\\
+After the extended search &73&42&8&41\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining rank intervals are $[1,2]$ in 33 cases, $[1,3]$ in six, $[2,3]$ in one, and $[2,4]$ in one. The eight parameters with rank exactly 3 are $154,181,192,196,254,289,325,335$.
+
+\subt{A new certificate for $t=325$}
+Here $c=2112499$ is prime and $\mathcal P=\{5,433,1301\}$. We use the following solutions of (1) in Section 5, taking $d$ squarefree without normalizing modulo 8.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&$b$&$d$&$h$&$k$\\
+\midrule
+2&1&5&1&1300\\
+77&24&6505&1&865\\
+282993858851&260565900828&2816665&229210273&451313437159\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row gives $U=m^2/b^2$, $V=mdhk/b^3$, and $[U+1]=[d]$. The third class is $[5\cdot433\cdot1301]$ and the second is $[5\cdot1301]$. Together with $[5]$ they form three independent classes. Thus the rank is at least 3. The bound $\#\mathcal P=3$ gives equality. We need not prove that the points generate the group integrally.
+
+\subt{How we searched for points}
+For each target class $d$, we took $r^2+\ell^2=d$ and used the real and imaginary parts of $(r+i\ell)(u+iv)^2$, allowing coordinate swaps and sign changes. We screened candidates using quadratic residues in the second equation before testing the integer equalities. The upper bounds for $u$ were 5,300, 29,000, and 145,000 on successively smaller target lists, with $0\le v\le u$. The search uses approximate square roots only to propose integers and verifies squares by exact equality.
+
+The lower bound depends on finding points. The Python verifier checks the 273 previous witnesses and the 39 new ones using exact arithmetic. It also checks all 241 pairs of triples for the obstruction. Failure to find a point does not lower the upper bound.
+
+\newpage
+\ttl{6 \quad EXPONENTS}{Why $256$ and $384$ give different answers}
+\includegraphics[width=\linewidth]{exponents.pdf}
+\captn{\strong{Figure 4.} The second exponent is the smallest $e>1$ that occurs. Where indicated, the exact rank follows from matching bounds. The last row gives an example from family II of Theorem 2.}
+
+\subt{Two complementary tests}
+\strong{For $t=256$, the search gives a solution.} The initial point has $h=9$. The new witness, in the format $(m,b,d,h,k)$ of the previous page, is
+\[
+ (76500596494,\ 17491112847,\ 205,\ 5480911573,\ 2797216598248).
+\]
+At this point, $v_2(V/U)=2$. Adding the initial point realizes exponent 3. Since $c$ is prime, exponent 2 is impossible. Hence $S_c=\{1,3,4,\ldots\}$, although the first doubling of the initial point gives exponent 11.
+
+\strong{For $t=384$, the obstruction rules out all nontrivial normalized classes.} In the order $5,29,53$, the normalized classes $145,265,1537$ give the signs $(-,-,+)$, $(-,+,-)$, and $(-,+,+)$, respectively. Since all three primes are 5 modulo 8, the signs must agree. Only the trivial normalized class remains and the rank is 1. Since $v_2(384)=7$, the rank 1 formula on page~\pageref{p:posto1} gives
+\[
+ S_{2949119}=\{1,10,11,12,\ldots\}.
+\]
+Thus exponents 2 through 9 are absent for every solution.
+
+\subt{Distribution of the second exponent}
+Given a full basis of the image of $\chi$, we applied the finite test on page~\pageref{p:finito} to sums of representatives with coefficients 0 and 1. For the other curves, we combined the known points, the exclusion of exponent 2, the local test in Section 5, and the bound $e_*\le3+v_2(t)$. Summing over all curves, we examined 300 nonempty sums of subsets of 224 independent representatives.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$e_*$&3&4&5&6&7&8&9&10&Open\\
+\midrule
+Curves&98&28&9&6&2&1&1&1&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captn{We determined the second exponent in 146 cases, 29 more than at the intermediate stage. In 23 of these cases the rank remains unknown. Individual bounds appear in \texttt{data/results.csv}.}
+
+\newpage
+
+% ---------- aritmetico ----------
+\pdfbookmark[0]{7. Arithmetic rank with two fixed abscissas}{aritmetico}
+\phantomsection\label{p:aritmetico}
+\ttl{7 \quad THEOREM 5}{Two fixed abscissas and the generic rank}
+
+Let $K=\mathbb{Q}(s)$, where $s$ is an indeterminate, and consider the curve
+\[
+ E:\quad y^2=x(x+1)(x+s).
+\]
+For rational $h>0$, put $D_h=h(h+1)(s+h)$. Obtaining a point with abscissa $h$ amounts to adjoining $\sqrt{D_h}$ to the field of definition.
+
+\strong{Theorem 5.} For any $B\in\mathbb{Q}_{>0}$ distinct from $4$, let
+$F=K(\sqrt{D_4},\sqrt{D_B})$. Then
+\[
+ \operatorname{rank} E(F)=2.
+\]
+The points $(4,\sqrt{D_4})$ and $(B,\sqrt{D_B})$ form a basis of
+$E(F)\otimes_{\mathbb{Z}}\mathbb{Q}$. We make no claim that they generate the group modulo torsion over the integers.
+
+\begin{proof}[Proof]
+Write $\{a,b\}=\{4,B\}$ with $a<b$. The distinct linear factors $s+a$ and $s+b$ show that the square classes of $D_a,D_b$ are independent even over $\overline{\mathbb{Q}}(s)$. Thus $F/K$ is biquadratic. For
+$D\in\{1,D_a,D_b,D_aD_b\}$, consider
+\[
+ E_D:\quad Y^2=X(X+D)(X+sD), \qquad r_D=\operatorname{rank} E_D(K).
+\]
+The map $(X,Y)\mapsto (X/D,Y/(D\sqrt D))$ identifies $E_D$ with $E$ over $K(\sqrt D)$. After tensoring with $\mathbb{Q}$, the two involutions that change the signs of the radicals split the group into four simultaneous eigenspaces. Each comes from the corresponding quadratic twist via the map above. Indeed, taking signed sums of the four conjugates gives points in the respective eigenspaces whose sum is four times the original point. Hence
+\[
+ \operatorname{rank} E(F)=r_1+r_{D_a}+r_{D_b}+r_{D_aD_b}.
+\]
+This is the quadratic decomposition of [SS, \S7.12, p.~37] applied twice.
+
+\medskip
+\subt{Descent and normalization}
+The four curves share the invariant
+$j=256(s^2-s+1)^3/(s^2(s-1)^2)$, with poles at $0$ and $1$. Their groups of points over $K$ are finitely generated by [SS, Theorem 6.1, p.~22], applied over $\overline{\mathbb Q}(s)$ and then restricted to the rational subgroup.
+Write $[f]$ for the square class of $f$ in the field under consideration. Full $2$-descent embeds $E_D(K)/2E_D(K)$ in $(K^\times/K^{\times 2})^2$ via the pair
+\[
+ u=[X],\qquad v=[X+D].
+\]
+At the identity the pair is $(1,1)$. If a factor vanishes, replace it by the product of the other two. The third class is $uv$. See [GT, \S2, Lemma 2.1 and (2.1)--(2.5), pp.~4--5]. To use the formulation with roots in $\mathbb{Z}[s]$, multiply $X,Y$ by $m^2,m^3$, respectively, for an integer $m$ that clears the coefficient denominators. This leaves the classes unchanged.
+
+In $\mathbb{Q}[s]$, the only nonconstant irreducible factors that can occur in $u$ divide $sD$, and those in $v$ divide $(s-1)D$. Indeed, the equation forces any negative order of $X$ to be even. If one factor has odd positive order, another must vanish at the same place. We retain the rational constants in the classes.
+
+The images of $(0,0)$ and $(-D,0)$ are $([s],[D])$ and $([-D],[1-s])$. Since $D(0)D(1)\ne0$, adding a unique combination of these points makes the orders of $u$ at $0$ and of $v$ at $1$ even. We call the resulting pair normalized. The image of the $2$-torsion has order $4$, and $|E_D(K)/2E_D(K)|=2^{r_D+2}$. There are exactly $2^{r_D}$ normalized pairs, including $(1,1)$. For a nontrivial pair, we may assume that none of the three factors vanishes identically.
+
+\newpage\ttl{7 \quad THEOREM 5 / PROOF}{Local restrictions on square classes}
+Normalized representatives are constants times products of distinct factors $s+h$ of $D$, with $h>0$. Both constants are positive. Indeed, for $0<s<1$ we have $D>0$ and $X+D>0$, since $-D$ is the smallest root of the cubic. For $s>1$, positivity of $X+D$ implies $X+sD>0$ and hence $X>0$. In these real evaluations we exclude the poles and zeros of the factors.
+
+\subt{Three local observations}
+At $s=r$, the leading square class of a function is the class in $\mathbb{Q}^\times/\mathbb{Q}^{\times 2}$ of the coefficient of the lowest power in its Laurent expansion in $s-r$. This class is independent of the representative. In particular, for a class of even order we evaluate a representative with the factor $s-r$ removed.
+
+At $s=0$, if $D(0)$ is a square, the leading square class of $v$ is trivial. For $\operatorname{ord}_0 X>0$ this follows because $X+D$ has residue $D(0)$. Otherwise use
+$Y^2=X^2(X+D)(1+sD/X)$, whose last factor has residue $1$.
+At $s=1$, the leading square class of $u$ is always trivial for a normalized pair. Indeed, $\operatorname{ord}_1(X+D)>0$ would imply $X(1)=-D(1)<0$, contrary to the positivity of the representative of $u$ at $1$. In all other cases, write
+$Y^2=X(X+D)^2(1+(s-1)D/(X+D))$.
+For $D=1$ these two observations already give $r_1=0$.
+
+Finally, let $r$ be a simple root of $D$ and put $d=D'(r)$. If $m,n\in\{0,1\}$ are the local parities of $u,v$, their leading square classes are
+\[
+ \left(\left[(-1)^{m+n}(-r)^n d^m\right],
+       \left[(1-r)^m d^n\right]\right).
+\]
+If $\operatorname{ord}_r X\le0$, the three factors have the same leading term, and the equation forces both classes to be trivial. Otherwise, the differences between the factors have order $1$. At most one factor has order greater than $1$, and the parity of the product requires exactly one such factor, of even order. The table lists all four cases. The class of the exceptional factor is the product of the other two classes because the product of all three factors is a square.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$(m,n)$ & Factor of order $>1$ & Leading class of $u$ & Leading class of $v$\\
+\midrule
+$(0,0)$ & none, $\operatorname{ord}_r X\le0$ & $[1]$ & $[1]$\\
+$(0,1)$ & $X$ & $[r]$ & $[d]$\\
+$(1,0)$ & $X+D$ & $[-d]$ & $[1-r]$\\
+$(1,1)$ & $X+sD$ & $[-rd]$ & $[(1-r)d]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the second case $X+D$ and $X+sD$ have leading coefficients $d$ and $rd$. Thus the leading square class of $X$ is $[rd^2]=[r]$.
+
+\subt{A single linear factor}
+For $D=D_h$, the root is $-h$ and $d=h(h+1)>0$. Positivity of the first leading coefficient forces $m=n$. The formula determines both constants up to squares, giving at most two pairs. The point $(X,Y)=(hD,D^2)$ gives the normalized pair with $m=n=1$. Hence $r_{D_h}=1$ and the point has infinite order. Indeed, injectivity on the $2$-torsion rules out points of order $4$, and every point of odd order is a double. Thus all torsion classes already come from the $2$-torsion.
+
+\medskip
+\newpage\ttl{7 \quad THEOREM 5 / PROOF}{The last term in the rank formula}
+Put $L=ab(1+a)(1+b)$, $\Delta=b-a$ and $d=L\Delta$. For $D=D_aD_b$ write the normalized pairs as
+\[
+ u=[\alpha(s+a)^i(s+b)^j],\qquad
+ v=[\beta(s+a)^k(s+b)^l],\qquad \alpha,\beta>0,
+\]
+with exponents in $\{0,1\}$. At $-a$ and $-b$, applying the local formula in $\mathbb{Q}^\times/\mathbb{Q}^{\times 2}$ and omitting brackets gives
+\[
+\begin{aligned}
+ \alpha\Delta^j&=(-1)^{i+k}a^k d^i,&
+ \beta\Delta^l&=(1+a)^i d^k,\\
+ \alpha(-\Delta)^i&=(-1)^{j+l}b^l(-d)^j,&
+ \beta(-\Delta)^k&=(1+b)^j(-d)^l.
+\end{aligned}
+\]
+The signs in the first column give $i=k$ in the row for $-a$ and $i=l$ in the row for $-b$. Thus $i=k=l$. Substituting, we obtain
+\[
+ [\alpha]=[a^i d^i\Delta^j]=[b^i d^j\Delta^i].
+\]
+For the second we have $[\beta]=[(1+a)^i L^i]=[(1+b)^j L^i]$. Eliminating $\alpha,\beta$ and using $d=L\Delta$, we obtain
+\[
+ [L]^{i+j}=[ab]^i,\qquad [1+a]^i=[1+b]^j.
+\]
+For $(i,j)=(0,0)$ both constants are squares. We rule out the other possibilities.
+
+\emph{Case $(1,0)$.} The relations require both $1+a$ and $1+b$ to be squares. One of them is $5$.
+
+\emph{Case $(1,1)$.} We have $[ab]=[L]=1$ and $[1+a]=[1+b]=[5]$. The first row gives $[\beta]=[(1+a)L]=[5]$. The leading square class of $v$ at $0$ is $[\beta ab]=[5]$, contrary to the observation at $0$, since $D(0)=Lab$ is a square.
+
+\emph{Case $(0,1)$.} We have $[L]=[1+b]=1$, so $a=4$ and $b>4$. Since $[\alpha]=[\Delta]$, the leading square class of $u$ at $1$ is $[\Delta(1+b)]$. By the observation at $1$, $\Delta=b-4$ is a square. On the other hand, $[L]=1$ implies $b=5q^2$ for some $q\in\mathbb{Q}^\times$.
+
+This is impossible at $2$. Write $w=v_2(q)$ and take congruences in the ring of rationals with odd denominator. If $w<0$, the square $(b-4)/q^2$ is $5$ modulo $8$. If $w=0$ or $1$, the square $1+b$ is $6$ or $5$ modulo $8$, respectively. If $w\ge2$, the square $(b-4)/4$ is $-1$ modulo $4$. None of these residues is possible.
+
+It follows that $r_{D_aD_b}=0$. The four ranks sum to $0+1+1+0=2$, and the two points in the statement come from distinct one-dimensional eigenspaces.
+\end{proof}
+
+\subt{Application to the Pell conic}
+For $B=324$ and $s=320p^2-4$, with $p^2-65q^2=-1$, we have
+$D_4=(80p)^2$ and $D_{324}=(46800q)^2$. Thus $F=\mathbb{Q}(p,q)$ is the function field of this conic, which has the rational point $(8,1)$. The generic arithmetic rank is exactly two. This rules out a third independent rational section over the same conic. The rank may still jump at particular values or over extensions of the function field. We next allow algebraic numbers as coefficients of the functions.
+\block{\strong{Interpretation.} A section is a point whose coordinates are rational functions of the parameters, defined away from a finite set. Any third such formula satisfies an integral relation modulo torsion with the two known points over the conic. This conclusion does not apply to a point that exists only after fixing $p,q$.}
+
+\newpage
+
+% ---------- geometrico ----------
+\pdfbookmark[0]{8. Geometric rank and the Kummer surface}{geometrico}
+\phantomsection\label{p:geometrico}
+\ttl{8 \quad THEOREM 6}{Rank over algebraic constants}
+
+The arithmetic rank counts independent sections defined over the original constant field. The geometric rank also allows algebraic coefficients. For the Pell conic above, extending the constants in this way yields no third independent section.
+
+\medskip
+\strong{Theorem 6.}
+Let $A,B$ be distinct positive rational numbers and let $k=\overline{\mathbb Q}$. For
+$D_h=h(h+1)(s+h)$ and $E:y^2=x(x+1)(x+s)$, write
+\[
+ F_k=k(s)(\sqrt{D_A},\sqrt{D_B}),\qquad
+ a=2A+1+2\sqrt{A(A+1)},\quad d=2B+1+2\sqrt{B(B+1)},
+\]
+with positive square roots. If $\lambda_1=da$, $\lambda_2=d/a$ and
+$L_\lambda:y^2=x(x-1)(x-\lambda)$, then
+\[
+ \operatorname{rank} E(F_k)
+ =2+\operatorname{rank}_{\mathbb Z}
+       \operatorname{Hom}_k(L_{\lambda_1},L_{\lambda_2}).
+\]
+In particular, for $A=4$ and $v_2(B-4)\ge6$, the rank is $2$.
+
+\begin{proof}[Proof]
+The identities $a+a^{-1}=4A+2$ and $d+d^{-1}=4B+2$ give
+$(1-\lambda_1)(1-\lambda_2)=4d(B-A)\ne0$. Both curves $L_{\lambda_i}$ are therefore nonsingular.
+
+\medskip
+\subt{The first three terms}
+We again decompose the group according to the four characters, now over $k(s)$.
+Full 2-descent still works over $k(s)$. Evaluating secants at the three roots gives the group law on square classes. The doubling criterion uses the construction on page~\pageref{p:primos} with square roots in the field and suitable choices of signs. Injectivity on the $2$-torsion follows from the parities at 0 and 1. In the normalized descent of the preceding section, the original curve has rank zero since every nonzero constant is a square in $k$. For $D=D_h$, the normalized classes have the form $([(s+h)^m],[(s+h)^n])$, with $m,n\in\{0,1\}$. We have $m=n$. Indeed, for a representative outside the $2$-torsion, if $X$ has a pole of order at least two at infinity, then $X$ and $X+D$ have the same order. Otherwise $X+sD$ has a pole of order two, so the equation forces the orders of $X$ and $X+D$ to have the same parity. Since $(hD,D^2)$ realizes $(m,n)=(1,1)$, each linear twist has rank one.
+
+\medskip
+\subt{An isogeny of degree 2}
+In $k(s)$, put
+\[
+ u=\frac{s+A}{s+B},\qquad s=\frac{A-Bu}{u-1},\qquad T=d\,u(u-1)^2 .
+\]
+The ratio $T/(D_A D_B)$ is a square because $u/((s+A)(s+B))=(s+B)^{-2}$ and constants have square roots in $k$. It remains to compute the rank of $E_T:Y^2=X(X+T)(X+sT)$. Translating the root $-sT$ to zero gives the cubic $z(z^2+c z+e)$, with $c=(1-2s)T$ and $e=s(s-1)T^2$. The map
+\[
+ (z,y)\longmapsto \left(y^2/z^2,\ y(e-z^2)/z^2\right)
+\]
+is an isogeny of degree two to the curve with coefficients $-2c,c^2-4e$. This follows by substitution, observing that both the identity and $(0,0)$ map to the identity and that the first coordinate is $z+c+e/z$. The isogeny and its dual preserve rank. We obtain
+\[
+ \begin{aligned}
+ Y^2&=X^3+2(2s-1)T X^2+T^2 X\\
+    &=X^3-u(u-1)\big((\lambda_1\lambda_2+1)u-\lambda_1-\lambda_2\big)X^2
+            +\lambda_1\lambda_2 u^2(u-1)^4 X.
+ \end{aligned}
+\]
+This is the fibration $J_7$ of Kuwata and Shioda [KS, \S4.2, pp.~18--19] on the Kummer surface of $L_{\lambda_1}\times L_{\lambda_2}$.
+
+\newpage\ttl{8 \quad THEOREM 6 / PROOF}{Identifying the Kummer surface}
+To verify the identification for these parameters, put $f_i(x)=x(x-1)(x-\lambda_i)$. On the model $t^2=f_2(x_2)/f_1(x_1)$ of the quotient by simultaneous inversion, the formulas in [KS] are
+\[
+ u=\frac{(x_2-\lambda_2)(x_1-x_2)}{(x_2-1)(\lambda_2x_1-x_2)},\qquad
+ X=\lambda_2 u(u-1)^2\frac{x_1}{x_2},\qquad
+ Y=\frac{\lambda_2(\lambda_2-1)u^2(u-1)^2}{t}.
+\]
+Substitution recovers the equation above. Conversely, $r=X/(\lambda_2u(u-1)^2)=x_1/x_2$ and $w=u(\lambda_2 r-1)/(r-1)=(x_2-\lambda_2)/(x_2-1)$ recover $x_2=(w-\lambda_2)/(w-1)$, then $x_1$ and $t$. Thus the identification is birational.
+
+\medskip
+\subt{Counting fiber components}
+The isogenous curve has invariants
+\[
+ \Delta=256T^6s(s-1),\qquad c_4=16T^2\big((4s-2)^2-3\big).
+\]
+At infinity in the $u$-coordinate we use $X/u^4,Y/u^6$, replacing $T$ by $T/u^4$. The orders of $(\Delta,c_4)$ are $(6,2)$ at $u=0,\infty$, $(10,2)$ at $u=1$ and $(1,0)$ at the two points with $s=0,1$. The discriminant has no other zeros. Since all orders of $\Delta$ are less than $12$, the local models are minimal. By Kodaira's classification [SS, Table 1, p.~14], the fibers are $2I_0^*$, $I_4^*$ and $2I_1$, respectively. The minimal resolution of the Kummer surface has Picard number
+\[
+ \rho=18+\operatorname{rank}_{\mathbb Z}
+     \operatorname{Hom}_k(L_{\lambda_1},L_{\lambda_2})
+\]
+by [SS, Example 12.6, pp.~61--62]. The Shioda--Tate formula [SS, Corollary 6.13, p.~29] gives rank $\rho-2-2\cdot4-8=\rho-18$. Adding the first three terms gives the asserted formula.
+
+\medskip
+\subt{An obstruction at 2}
+For $A=4$, we have $a=9+4\sqrt5$. Fix an extension $v$ of the $2$-adic valuation to $k$, normalized by $v(2)=1$. If $v_2(B-4)\ge6$, then $B$ is integral at $2$, and $a,d$ are units because they satisfy monic quadratic equations with constant term $1$ and coefficients integral at $2$. We have
+\[
+ v(\lambda_1-\lambda_2)=v(8d\sqrt5)=3,\qquad
+ v((1-\lambda_1)(1-\lambda_2))=2+v_2(B-4)\ge8.
+\]
+The valuations of the two factors in the product cannot coincide, since both would then be at least four, contradicting the first equality. Thus the smaller valuation is three and the other is at least five. Since
+\[
+ j(L_\lambda)=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2},
+\]
+the two invariants have valuations $2$ and at most $-2$, respectively, after ordering the curves accordingly. Only one curve has potentially good reduction at this place [Si, Proposition VII.5.5]. An isogeny over $k$ would be defined over a finite extension of the number field containing the parameters. After completing and extending the field until the first curve has good reduction, the second would also have good reduction [Si, Corollary VII.7.2]. This contradiction shows that the homomorphism group is zero.
+\end{proof}
+
+\strong{The conic case.}
+For $B=324$, the valuation of $B-4=320$ is $6$ and $d=649+180\sqrt{13}$. The valuations of the invariants are exactly $2$ and $-2$. Hence for $p^2-65q^2=-1$ and $s=320p^2-4$, the generic ranks over $\mathbb Q(p,q)$ and $\overline{\mathbb Q}(p,q)$ are both two. This leaves the ranks of individual fibers open.
+
+\newpage
+
+% ---------- quadraticas ----------
+\pdfbookmark[0]{9. Quadratic polynomial substitutions}{quadraticas}
+\phantomsection\label{p:quadraticas}
+\ttl{9 \quad GENERIC RANK}{A bound for every quadratic substitution}
+
+\strong{Theorem 7.} Let $f(T)\in\Q[T]$ have degree exactly two. Then
+\[
+ \operatorname{rank}_{\Q(T)}\bigl(V^2=U(U+1)(U+80f(T)^2-4)\bigr)\le 2.
+\]
+In particular, a quadratic parametrization of $t$ with integer coefficients cannot yield three independent rational sections. The rank may increase at particular values of $T$.
+
+\textit{Proof.} Complete the square and write $W=4f(T)=\ell+\lambda Z^2$, where $Z$ is a translate of $T$, $\lambda\in\Q^\times$ and $\ell\in\Q$. Put
+\[
+ K=\Q(W),\qquad C=5W^2-4,\qquad D=\lambda(W-\ell).
+\]
+Thus $\Q(T)=K(\sqrt D)$. Over $K$, the curve $E:Y^2=X(X+1)(X+C)$ has rank 1. Indeed, $K=\Q(C)(\sqrt{20(C+4)})$, since $20(C+4)=100W^2$. In the decomposition by the two characters of this extension, the ranks are $0$ and $1$ by the single linear factor calculation in the first two pages of Section 7, with $s=C$ and $h=4$. Applying the same decomposition to $K(\sqrt D)/K$, it suffices to prove that the curve
+\[
+ E_D:\qquad Y^2=X(X+D)(X+CD)
+\]
+has rank $r\le1$ over $K$. All these curves have nonconstant $j$-invariant and finitely generated groups of points, as on page~\pageref{p:aritmetico} and in [SS, Theorem 6.1 and \S7.12].
+
+\strong{Normalization.} Use the square classes $u=[X]$ and $v=[X+D]$ of full 2-descent. The pair determines the point modulo $2E_D(K)$, with the conventions on page~\pageref{p:aritmetico} at points of order 2 and at infinity. The third class is $uv$. The only irreducible polynomial factors at which the parity can be nonzero divide $CD$ for $u$ and $(C-1)D$ for $v$. By the equation, any negative order of $X$ is even. If a factor has odd positive order, another factor must vanish at the same place.
+
+We may assume $\ell\ne-1$ by applying $W\mapsto-W$ if necessary. Since $C$ is irreducible over $\Q$ and $D(-1)\ne0$, the images of $(0,0)$ and $(-D,0)$, namely $([C],[D])$ and $([-D],[1-C])$, allow us to make the orders of $u$ at $C$ and of $v$ at $W+1$ even in a unique way. The normalized space has dimension $r$ over $\mathbb F_2$, since the original quotient has dimension $r+2$ and the two images are independent.
+
+For $\ell\ne\pm1$, write
+\[
+ u=[\alpha(W-\ell)^i],\qquad v=[\beta(W-1)^j(W-\ell)^k],
+ \qquad i,j,k\in\{0,1\},\quad \alpha,\beta\in\Q^\times.
+\]
+For $\ell=1$ use the same expression with $j=0$. We will show that the linear map taking the second class to its parity $k$ at $W-\ell$ is injective. Assume henceforth that $k=0$. We may set aside the identity class and suppose that none of the three factors vanishes identically.
+
+\newpage
+\ttl{9 \quad PROOF}{The kernel of the parity map}
+
+Here $i,j,k$ belong to $\mathbb F_2$. In the kernel we have $k=0$. We first eliminate $j$ and restrict the constants. We treat the root of $D$ last, since the argument there changes when $\ell=1$.
+\par
+\strong{Evaluation at $C=0$.} The leading square class at a place is the square class of the first nonzero coefficient in the local expansion, with the same local parameter throughout each calculation. For even order, it suffices to evaluate the representative with the local factor removed. Take $a=2/\sqrt5$. At $W=a$ all three factors have even order. The factors $X$ and $X+CD$ cannot both have positive order, since their difference has order 1. Thus $\operatorname{ord}_a X\le0$. In the identity
+\[
+ Y^2=X^2(X+D)(1+CD/X)
+\]
+the last factor has residue 1. Thus $\beta(a-1)^j$ is a square in $\Q(\sqrt5)$. The norm of $a-1$ is $1/5$, so $j=0$. Since $\beta$ is rational, it follows that $[\beta]\in\{[1],[5]\}$ over $\Q$ and in particular $\beta>0$.
+
+\strong{Evaluation at $C=1$ away from the root of $D$.} At each $b\in\{1,-1\}$ with $b\ne\ell$ all three orders are even. The difference $(C-1)D$ has order 1, so $\operatorname{ord}_b(X+D)\le0$. The identity
+\[
+ Y^2=X(X+D)^2\bigl(1+(C-1)D/(X+D)\bigr)
+\]
+shows that $\alpha(b-\ell)^i$ is a rational square.
+
+\strong{Evaluation at $W=\ell$.} If $i=0$ and $X$ had positive order, that order would be at least 2 and $X+D$ would have order 1, contradicting $k=0$. Thus $X$ has nonpositive order and the three factors have the same leading term. The equation forces this coefficient to be a square, giving $[\alpha]=[\beta]=[1]$. It remains to rule out $i=1$.
+
+If $i=1$, the order of $X$ is positive and odd. Since $X+D$ has even order, $X$ has order 1 and leading coefficient $-\lambda$. We have $\operatorname{ord}_\ell(X+D)\ge2$ and $[\alpha]=[-\lambda]$.
+
+\emph{Case $\ell\ne\pm1$.} The evaluations at $b=\pm1$ imply that $\ell^2-1$ is a nonzero rational square. Now $X+CD=(X+D)+(C-1)D$ has order 1 and leading coefficient $(C(\ell)-1)\lambda$. The product of the three leading coefficients gives
+\[
+ [\beta]=[1-C(\ell)]=[-5(\ell^2-1)]=[-5],
+\]
+contradicting $\beta>0$.
+
+\emph{Case $\ell=1$.} At $b=-1$ we obtain $[2\lambda]=[1]$. For $z=W-1$ we have $(C-1)D=10\lambda z^2+5\lambda z^3$. Since $X+CD$ has odd order at least 2, its order is at least 3. Thus $X+D$ begins with $-10\lambda z^2$, giving $[\beta]=[-10\lambda]=[-5]$, another contradiction.
+
+Thus $k=0$ forces the identity class. Injectivity yields $r\le1$, so the desired rank is $1+r\le2$. \hfill$\square$
+
+\newpage
+
+% ---------- conicas ----------
+\pdfbookmark[0]{10. Conics and generic rank}{conicas}
+\phantomsection\label{p:conicas}
+\ttl{10 \quad GENERIC RANK}{Conics defined by irreducible quadratics}
+
+\strong{Theorem 8.} Put $K=\Q(W)$ and $C=5W^2-4$. Let $H\in\Q[W]$ be a monic irreducible quadratic, let $d>0$ be a rational nonsquare and put $D=dH$. Then the curve $E:Y^2=X(X+1)(X+C)$ has rank at most 2 over $K(\sqrt D)$.
+
+The conic $R^2=dH(W)$ may have a linear term in $W$, and we do not assume that it has a rational point. The condition on $d$ is natural when seeking unbounded integer parameters. If $d<0$, the expression becomes negative for large $|W|$. If $d>0$ is a square, completing the square and clearing fixed denominators reduces the problem to expressing a nonzero constant as a difference of integer squares, which has only finitely many solutions.
+
+\textit{Proof.} Again it suffices to bound the rank of $E_D:Y^2=X(X+D)(X+CD)$ over $K$ by 1. The same normalization by $(0,0)$ and $(-D,0)$ removes the factor $C$ from $u=[X]$ and the factor $W+1$ from $v=[X+D]$. If $H=C/5$, the two parities of these images form an invertible triangular matrix, so normalization still works. Write
+\[
+ u=[\alpha H^i],\qquad v=[\beta (W-1)^j H^k],\qquad i,j,k\in\{0,1\},
+\]
+where $i=0$ is required if $H=C/5$. The constants $\alpha,\beta$ are nonzero rational numbers.
+
+\strong{At infinity.} For a nonzero rational function, use the degree of the numerator minus that of the denominator. The degree of $X$ is even. The degree of $X+D$ could be odd only if $X$ had degree 2 and leading coefficient $-d$. In that case $X+CD$ would have degree 4, contradicting the parity of the product. Thus $j=0$. The leading coefficients of the first two functions have classes $[\alpha]$ and $[\beta]$. We obtain
+\[
+ \begin{array}{ll}
+ [\alpha]=[\beta], & \deg X\ge4,\\
+ [\alpha\beta]=[5d], & \deg X\le2.
+ \end{array}
+\]
+Indeed, in the first case $X$ and $X+D$ have the same leading term. In the second, $X+CD$ begins with $5dW^4$.
+
+\strong{At the three fixed places.} At $W=\pm1$ we obtain $[\alpha H(\pm1)^i]=[1]$, as in the previous proof. If $H\ne C/5$, the same argument at $a=2/\sqrt5$ shows that $\beta H(a)^k$ is a square in $\Q(\sqrt5)$. In particular, when $k=0$ we have $[\beta]\in\{[1],[5]\}$.
+
+\newpage
+\ttl{10 \quad PROOF}{The root of the quadratic and the rank bound}
+
+\strong{Injectivity of the parity pair.} Suppose $(i,k)=(0,0)$. Then $[\alpha]=[1]$. If $H=C/5$, we still have $[\beta]\in\{[1],[5]\}$. Indeed, at the place $a$, if the order of $X$ were positive, it would be even and $X+D$ would have order 1, which is impossible. Hence all three factors have the same leading term, necessarily a square in the residue field $\Q(\sqrt5)$. In both cases the conditions at infinity exclude $[\beta]=[5]$ because $d$ is a nonsquare. Thus the parity pair $(i,k)$ determines the normalized class. This settles the case $H=C/5$, where $i=0$.
+
+For $H\ne C/5$, let $r$ be a root of $H$ and put $L=\Q(r)$. Use $H$ as a local parameter, so that $D$ has leading coefficient $d$. If either parity is nonzero, $X$ has positive order. The three differences between factors have order 1 since $C(r)\notin\{0,1\}$. Consequently, exactly one of the three factors has even order at least 2 and the others have order 1.
+
+\strong{If $H$ has real roots, the pair $(1,0)$ is impossible.} In this case $X+D$ would have order at least 2, so the leading coefficients of $X$ and $X+CD$ would be $-d$ and $(C(r)-1)d$. Thus in $L$,
+\[
+ [\alpha]=[-d],\qquad [\beta]=[1-C(r)].
+\]
+Since $k=0$, we know that $\beta>0$. In both real embeddings, $1-C(r)=5(1-r^2)$ must be positive. Both roots then lie between $-1$ and $1$. Hence $H(1)>0$ and $\alpha>0$, incompatible with $[\alpha]=[-d]$ in $L$.
+
+\strong{If $H$ has nonreal roots, the pair $(0,1)$ is impossible.} We would have $[\alpha]=[1]$ and $X$ of order at least 2, so $[\beta]=[d]$ in $L$. Since $H(a)>0$ and $\beta H(a)$ is a square in $\Q(\sqrt5)$, we have $\beta>0$. A positive rational number that is a square in an imaginary quadratic field is a square in $\Q$, since its square roots are real. Thus $[\beta]=[d]$ over $\Q$. But the conditions at infinity require $[\beta]=[1]$ or $[\beta]=[5d]$, both impossible.
+
+The image of the parity map is therefore a proper subspace of $\mathbb F_2^2$. The twist has rank at most 1, as claimed. \hfill$\square$
+
+\subt{Scope of the proof}
+The generic rank counts independent points expressible as rational functions of the parameters subject to the conic equation. The bound does not constrain the rank of each curve obtained by substituting a numerical value. Nor does the proof apply directly when $H$ splits into two distinct linear factors over $\Q$. In that case each root has its own parity in the descent.
+
+\block{\strong{Implication for this investigation.} If two independent points are known on the family, any proposed third point given by a rational formula over one of the conics covered by the theorem must satisfy a relation with them. A family using additional points defined after specialization remains possible.}
+
+\newpage
+
+% ---------- tres ----------
+\pdfbookmark[0]{Applications to the three Pell conics}{tres}
+\phantomsection\label{p:tres}
+\ttl{10 \quad APPLICATIONS}{Generic rank over the three conics}
+
+\strong{Corollary.} Over each of the three conics in the construction, the curve $E_c$ has generic rank 2 over both the rational and the algebraic constant fields.
+
+\textit{Arithmetic proof.} With $W=4t$, the first conic has $H=W^2-143/80$. The other two have $H=W^2+4(u-1)/5$. In each case $d=D/16$ is positive and nonsquare, and $H$ is irreducible over $\Q$. Thus the theorem in Section 10 bounds the arithmetic rank by 2. The points $P,Q$ of Section 3 are sections specializing to independent points on infinitely many fibers. A generic relation between them, after clearing torsion, would give the same relation on those fibers, which is impossible.
+
+\subt{Allowing algebraic coefficients}
+Write $s=4c$. The first fixed abscissa is 4. In families II and III the second is $b=724$ and $b=2352276$, respectively. In family I, direct substitution gives a point with abscissa $b=-79/16$ and ordinate $3z/64$. In each case the function field of the conic is
+\[
+ \Q(s)\big(\sqrt{20(s+4)},\sqrt{b(b+1)(s+b)}\big),
+\]
+since the radicals are nonzero rational multiples of $t$ and $z$. The geometric proof of Theorem 6 also allows $b<-1$. Indeed, $b(b+1)\ne0$, the two linear factors still have simple roots distinct from 0 and 1, and $s=-b>1$ keeps $(4s-2)^2-3$ nonzero. The descent over algebraic constants and the local orders of the fibration remain unchanged.
+
+With $a=9+4\sqrt5$, $d=2b+1+2\sqrt{b(b+1)}$, $\lambda_1=da$ and $\lambda_2=d/a$, we have
+\[
+ \lambda_1-\lambda_2=8d\sqrt5,\qquad
+ (1-\lambda_1)(1-\lambda_2)=4d(b-4).
+\]
+If $p\ne2,5$ is a prime with $v_p(b-4)>0$, the numbers $a,d$ are units for every extension of this valuation, since they satisfy monic equations with coefficients integral at $p$ and constant term 1. Thus exactly one of the two factors $1-\lambda_i$ has positive valuation. For this index,
+\[
+ j_i=256\frac{(1-\lambda_i+\lambda_i^2)^3}{\lambda_i^2(1-\lambda_i)^2}
+\]
+has negative valuation, whereas the other invariant is integral at $p$. Potentially good reduction distinguishes the two Legendre curves, ruling out an isogeny as in Theorem 6 and [Si, VII]. In families I, II and III we may take $p=11,3,13$, respectively. The formula in Theorem 6 gives geometric rank 2. The arithmetic assertion was proved above. \hfill$\square$
+
+\subt{The bound in Section 9 is attained}
+Take $W=T^2+5$ and $D=W-5$. On $E_D$,
+\[
+ X=\frac{4C}{(W-2)^2},\qquad
+ Y=\frac{2C(W-1)(W+6)(W-4)}{(W-2)^3}.
+\]
+Indeed, $X+D=(W-1)(W+6)^2/(W-2)^2$ and $X+CD=C(W-1)(W-4)^2/(W-2)^2$. The pair $([C],[W-1])$ becomes, after adding $(0,0)$, the normalized pair $(1,[(W-1)(W-5)])$, which is nontrivial. Thus $r=1$ and the total rank is 2. This example gives no integral $t$ for rational $T$, since $T^2=4t-5$ would be an integer square congruent to 3 modulo 4.
+
+\newpage
+
+% ---------- appendix ----------
+\pdfbookmark[0]{Appendix. Eight rank-three certificates}{certificados}
+\phantomsection\label{p:certificados}
+\ttl{APPENDIX \quad / \quad CERTIFICATES}{Eight curves of rank exactly 3}
+\strong{Proposition.} For each value of $t$ in the table, $c=20t^2-1$ is prime and $E_c(\Q)$ has rank 3.
+
+For each $t$, take both rows listed below together with the common row $(m,b,d,h,k)=(2,1,5,1,4t)$. In each row one verifies the identities
+\[
+ m^2+b^2=dh^2,\qquad m^2+4cb^2=dk^2.
+\]
+They give a point and its square class by the formulas
+\[
+ (U,V)=\left(\frac{m^2}{b^2},\frac{mdhk}{b^3}\right),\qquad \chi(U,V)=[d].
+\]
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$t$&$\mathcal P_c$&$m$&$b$&$d$&$h$&$k$\\
+\midrule
+154&$\{5,41,617\}$&31&156&25297&1&1351\\
+&&1366&867&205&113&83408\\
+\addlinespace[5pt]
+181&$\{5,29,241\}$&103&156&34945&1&1351\\
+&&328946&176423&1205&10753&8227828\\
+\addlinespace[5pt]
+192&$\{5,13,769\}$&6157&5656&65&1037&1204755\\
+&&364742&60003&9997&3697&1030592\\
+\addlinespace[5pt]
+196&$\{5,29,157\}$&43&52&4553&1&1351\\
+&&1114&51&157&89&7136\\
+\addlinespace[5pt]
+254&$\{5,29,113\}$&26&51&3277&1&2024\\
+&&141&1208&145&101&227909\\
+\addlinespace[5pt]
+289&$\{5,13,89\}$&34&1&1157&1&76\\
+&&1237&584&89&145&160015\\
+\addlinespace[5pt]
+325&$\{5,433,1301\}$&77&24&6505&1&865\\
+&&282993858851&260565900828&2816665&229210273&451313437159\\
+\addlinespace[5pt]
+335&$\{5,13,149\}$&2426&51&13&673&42388\\
+&&101162&13461&9685&1037&409844\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textit{Proof.} One can check that each $c$ is prime and list the prime divisors of $4c-1$ congruent to 1 modulo 4 by trial division up to the square root of the integer under consideration. Each set $\mathcal P_c$ has three elements, so Section 2 gives an upper bound of 3 for the rank.
+
+For the lower bound, let $p,q$ be the two primes in $\mathcal P_c$ other than 5. In each pair of rows the two vectors $(v_p(d),v_q(d))$ modulo 2 are distinct and nonzero. They are therefore independent over $\mathbb F_2$. Adjoining the class $[5]$ from the common row yields three independent classes. Section 2 now gives the desired rank. \hfill$\square$
+
+\block{\strong{Example with $t=289$.} The two additional classes are $[1157]=[13\cdot89]$ and $[89]$. The corresponding abscissas are $34^2$ and $(1237/584)^2$. These are the two abscissas used in the construction of Theorem 3.}
+\captn{The coordinates of the points and their images on the quartic are in \texttt{data/independent.csv}.}
+
+\newpage
+
+% ---------- references ----------
+\pdfbookmark[0]{Reproducibility and references}{fontes}
+\phantomsection\label{p:fontes}
+\ttl{REPRODUCIBILITY AND REFERENCES}{How to check the results}
+Run \texttt{python3 verify.py} from the root of the accompanying package. The program checks the manifest, regenerates 16 tables in a temporary directory and compares them with the supplied files. These checks use only the Python standard library. The C++ search is optional.
+
+\strong{Data provenance.} The folders \texttt{stages/initial/} and \texttt{stages/intermediate/} document the two earlier stages of the computation. Figure 1 uses the intermediate stage as its baseline. The final table is \texttt{data/results.csv}. Distinct lower and upper bounds leave a case unresolved.
+
+\strong{Scope of verification.} The finite calculations do not verify the general proofs. Particular points for independent review include the sign choice in Section 4, the local square classes when the tangent forms vanish in Section 5 and the injectivity of the parity tests in Sections 7--10.
+\subt{References}
+{\small\setlength{\parskip}{4pt}
+\strong{[Ga]} K. Gaitanas. \href{https://math.colgate.edu/~integers/r32/r32.pdf}{An infinite family of quartic polynomials whose products of consecutive values are finitely often perfect squares}. \emph{Integers} 17 (2017), A32, Lemma 1.
+
+\strong{[Eu]} L. Euler. \href{https://scholarlycommons.pacific.edu/euler-works/702/}{De novo genere quaestionum arithmeticarum}, E702. \href{https://www.e-rara.ch/download/pdf/5905281.pdf\#page=93}{Reprinted in \emph{Commentationes arithmeticae collectae} II (1849)}, ch.~LVIII, \S6, formula II, p.~191.
+
+\strong{[On]} K. Ono. \href{https://doi.org/10.4064/aa-78-2-101-123}{Euler's concordant forms}. \emph{Acta Arithmetica} 78 (1996), 101--123.
+
+\strong{[GT]} I. Gusić and P. Tadić. \href{https://arxiv.org/pdf/1409.7189\#page=4}{\emph{Injectivity of the specialization homomorphism of elliptic curves}}. arXiv:1409.7189, \S2. Square classes and divisibility by 2.
+
+\strong{[KS]} M. Kuwata and T. Shioda. \href{https://arxiv.org/pdf/math/0609473\#page=18}{\emph{Elliptic parameters and defining equations for elliptic fibrations on a Kummer surface}}. arXiv:math/0609473, \S4.2, pp.~18--19. Parameter and equation for the fibration $J_7$.
+
+\strong{[LS]} D. Loughran and C. Salgado. \href{https://arxiv.org/pdf/1907.01987\#page=2}{\emph{Rank jumps on elliptic surfaces and the Hilbert property}}. Theorem 1.1 of arXiv:1907.01987 gives context for rank jumps.
+
+\strong{[Mi]} J. S. Milne. \href{https://web.cs.miami.edu/home/burt/learning/Csc609.051/docs/math679_milne_elliptic_curves.pdf}{\emph{Elliptic Curves}}. Math 679 notes, University of Michigan, 1996, version 1.01, Theorem 7.1. Filtration of the local group.
+
+\strong{[Si]} J. H. Silverman. \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}. 2nd ed., Springer, 2009. Chapter VIII, Proposition VII.5.5 and Corollaries VII.7.2 and IX.3.2.1. Potential good reduction and finiteness of $S$-integral points.
+
+\strong{[SS]} M. Schütt and T. Shioda. \href{https://arxiv.org/pdf/0907.0298}{\emph{Elliptic surfaces}}. arXiv:0907.0298. Table 1, Theorem 6.1, Corollary 6.13, \S7.12 and Example 12.6, pp.~14, 22, 29, 37 and 61--62 of the preprint.
+
+\strong{[St]} M. Stoll. \href{https://mathe2.uni-bayreuth.de/stoll/teaching/ElliptischeKurven-SS2023/Notes-EllipticCurves-pub-screen.pdf}{\emph{Elliptic Curves}}. University of Bayreuth, 2023. Theorem 18.5 on integrality of torsion points.
+
+\strong{[W]} Z. Wang. \href{https://arxiv.org/pdf/1511.03810\#page=15}{\emph{Congruent Elliptic Curves with Non-trivial Shafarevich-Tate Groups}}. arXiv:1511.03810, pp.~15--16. An earlier use of tangents to conics.
+\par}
+\captn{This paper makes no claim of priority for the external constructions or results it uses.}
+\end{document}

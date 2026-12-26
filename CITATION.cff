@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these data, figures or programs."
+title: "Denominators of Rational Solutions and Ranks of Elliptic Curves"
+version: "1.0.0"
+type: software
+date-released: "2026-12-26"
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/denominators-and-ranks"
+keywords:
+  - elliptic curves
+  - rational points
+  - denominators
+  - 2-adic valuations
+  - Pell equations
+  - 2-descent
+  - Mordell-Weil rank
