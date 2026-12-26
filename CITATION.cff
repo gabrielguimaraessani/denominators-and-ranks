@@ -10,6 +10,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/denominators-and-ranks"
+doi: "10.5281/zenodo.25663056"
+url: "https://zenodo.org/records/25663056"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25663056"
+    description: "The DOI of version 1.0.0 on Zenodo."
+  - type: doi
+    value: "10.5281/zenodo.25663055"
+    description: "The concept DOI of the work (all versions)."
 keywords:
   - elliptic curves
   - rational points

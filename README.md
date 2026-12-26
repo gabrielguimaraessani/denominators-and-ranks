@@ -2,6 +2,10 @@
 
 Gabriel Magalhães Nunes Guimarães · Paper 02 · 26 December 2026 · English edition for independent review
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25663056.svg)](https://doi.org/10.5281/zenodo.25663056)
+
+**Preprint on Zenodo (v1.0.0):** [10.5281/zenodo.25663056](https://doi.org/10.5281/zenodo.25663056) ([record](https://zenodo.org/records/25663056)); all versions: [10.5281/zenodo.25663055](https://doi.org/10.5281/zenodo.25663055).
+
 Start with the [29-page preprint](denominators-and-ranks-EN.pdf). Its bookmarks lead to the proofs, four figures, eight rank-three certificates, and references. For the final numerical results, use [data/results.csv](data/results.csv).
 
 The question is which powers of 2 divide the reduced denominator of a rational solution x to z² = (x² − c)((x+1)² − c) with x > √c. The paper relates this question to the rank of V² = U(U+1)(U+4c) in the family c = 20t² − 1.
@@ -90,6 +94,8 @@ The current edition consolidates the earlier proofs into a single English manusc
 See [deposit/metadata.md](deposit/metadata.md) and [deposit/citation.bib](deposit/citation.bib) for draft deposit information. This is an independent review copy.
 
 **Repository:** https://github.com/gabrielguimaraessani/denominators-and-ranks
+
+**Zenodo:** [record 25663056](https://zenodo.org/records/25663056) · Version DOI: [10.5281/zenodo.25663056](https://doi.org/10.5281/zenodo.25663056) · Concept DOI (all versions): [10.5281/zenodo.25663055](https://doi.org/10.5281/zenodo.25663055)
 
 ## License
 
